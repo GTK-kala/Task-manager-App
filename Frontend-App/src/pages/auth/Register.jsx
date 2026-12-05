@@ -94,7 +94,6 @@ const Register = () => {
 
     setLoading(true);
     try {
-      await new Promise((r) => setTimeout(r, 750)); // mock latency — replace with API
       register({
         name: name.trim(),
         email: email.trim(),
@@ -102,6 +101,7 @@ const Register = () => {
       });
     } catch (error) {
       toast.error("Couldn't create your account. Please try again.");
+      console.log("Registration error:", error);
     } finally {
       setLoading(false);
     }

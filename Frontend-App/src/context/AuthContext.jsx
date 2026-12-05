@@ -2,60 +2,52 @@ import { Navigate, useNavigate } from "react-router-dom";
 import { createContext, useContext, useState, useEffect } from "react";
 
 const AuthContext = createContext(null);
-const STORAGE_KEY = "taskly-user";
-
 const readUser = () => {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? JSON.parse(raw) : null;
-  } catch {
-    return null;
-  }
-};
-
-const buildUser = (email, name) => {
-  const fallback = (email || "user@taskly.app").split("@")[0];
-  const raw = (name && name.trim()) || fallback.replace(/[._-]+/g, " ");
-  const display = raw
-    .split(/\s+/)
-    .filter(Boolean)
-    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-    .join(" ");
-
-  const initials =
-    display
-      .split(" ")
-      .map((w) => w[0])
-      .join("")
-      .slice(0, 2)
-      .toUpperCase() || "U";
-
-  return { name: display, email, role: "Member", initials };
+  const user = localStorage.getItem("user");
+  return user ? JSON.parse(user) : null;
 };
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(readUser);
-
+  const navigate = useNavigate();
   useEffect(() => {
-    if (user) localStorage.setItem(STORAGE_KEY, JSON.stringify(user));
-    else localStorage.removeItem(STORAGE_KEY);
+    if (user) {
+      localStorage.setItem("user", JSON.stringify(user));
+    }
   }, [user]);
 
-  // ── Demo only ──────────────────────────────────────────────
-  // Swap these bodies for real API calls when your backend is ready.
-  const login = (email = "alex@taskly.app") => {
-    setUser(buildUser(email));
-    return true;
+  const login = async ({ email, password }) => {
+    try {
+      if (!email || !password) {
+        throw new Error("All fields are required");
+      } else {
+        const res = await fetch("http://localhost:3001/api/users/login", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ email, password }),
+        });
+        if (!res.ok) {
+          console.log("Login failed");
+        } else {
+          const userData = await res.json();
+          setUser(userData);
+          return true;
+        }
+      }
+    } catch (error) {
+      console.log("Login error:", error);
+      return false;
+    }
   };
 
-  const register = ({ name, email, password }) => {
-    console.log(name, email, password);
-    const navigate = useNavigate();
+  const register = async ({ name, email, password }) => {
     try {
       if (!name || !email || !password) {
         throw new Error("All fields are required");
       } else {
-        const res = fetch("http://localhost:3001/api/users/register", {
+        const res = await fetch("http://localhost:3001/api/users/register", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -63,15 +55,16 @@ export const AuthProvider = ({ children }) => {
           body: JSON.stringify({ name, email, password }),
         });
         if (!res.ok) {
-          throw new Error("Registration failed");
+          console.log("Registration failed");
         } else {
-          setUser(buildUser(email, name));
-          navigate("/dashboard", { replace: true });
+          const userData = await res.json();
+          setUser(userData.user);
+          navigate("/login", { replace: true });
           return true;
         }
       }
     } catch (error) {
-      console.error("Registration error:", error);
+      console.log("Registration error:", error);
       return false;
     }
   };
