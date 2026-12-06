@@ -72,8 +72,8 @@ const Login = () => {
 
     setLoading(true);
     try {
-      await new Promise((r) => setTimeout(r, 650)); // mock latency — replace with API
-      login(email.trim());
+      await new Promise((r) => setTimeout(r, 650));
+      login(email.trim(), password.trim());
       toast.success("Welcome back!");
       navigate(from, { replace: true });
     } catch {

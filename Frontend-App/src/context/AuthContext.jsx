@@ -1,4 +1,4 @@
-import { Navigate, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { createContext, useContext, useState, useEffect } from "react";
 
 const AuthContext = createContext(null);
@@ -8,6 +8,7 @@ const readUser = () => {
 };
 
 export const AuthProvider = ({ children }) => {
+  const BASE_URL = import.meta.env.VITE_API_URL;
   const [user, setUser] = useState(readUser);
   const navigate = useNavigate();
   useEffect(() => {
@@ -16,12 +17,12 @@ export const AuthProvider = ({ children }) => {
     }
   }, [user]);
 
-  const login = async ({ email, password }) => {
+  const login = async (email, password) => {
     try {
       if (!email || !password) {
         throw new Error("All fields are required");
       } else {
-        const res = await fetch("http://localhost:3001/api/users/login", {
+        const res = await fetch(`${BASE_URL}/api/users/login`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -32,7 +33,7 @@ export const AuthProvider = ({ children }) => {
           console.log("Login failed");
         } else {
           const userData = await res.json();
-          setUser(userData);
+          setUser(userData.user);
           return true;
         }
       }
@@ -47,7 +48,7 @@ export const AuthProvider = ({ children }) => {
       if (!name || !email || !password) {
         throw new Error("All fields are required");
       } else {
-        const res = await fetch("http://localhost:3001/api/users/register", {
+        const res = await fetch(`${BASE_URL}/api/users/register`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -58,8 +59,7 @@ export const AuthProvider = ({ children }) => {
           console.log("Registration failed");
         } else {
           const userData = await res.json();
-          setUser(userData.user);
-          navigate("/login", { replace: true });
+          navigate("/login");
           return true;
         }
       }
