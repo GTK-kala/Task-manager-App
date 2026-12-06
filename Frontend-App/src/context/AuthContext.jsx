@@ -1,5 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { createContext, useContext, useState, useEffect } from "react";
+import toast from "react-hot-toast";
 
 const AuthContext = createContext(null);
 const readUser = () => {
@@ -30,7 +31,8 @@ export const AuthProvider = ({ children }) => {
           body: JSON.stringify({ email, password }),
         });
         if (!res.ok) {
-          console.log("Login failed");
+          console.log("Invalid email or password");
+          return false;
         } else {
           const userData = await res.json();
           setUser(userData.user);
@@ -56,7 +58,7 @@ export const AuthProvider = ({ children }) => {
           body: JSON.stringify({ name, email, password }),
         });
         if (!res.ok) {
-          console.log("Registration failed");
+          toast.error("Registration failed");
         } else {
           const userData = await res.json();
           navigate("/login");
@@ -64,12 +66,15 @@ export const AuthProvider = ({ children }) => {
         }
       }
     } catch (error) {
-      console.log("Registration error:", error);
+      toast.error("An error occurred during registration");
       return false;
     }
   };
 
-  const logout = () => setUser(null);
+  const logout = () => {
+    setUser(null);
+    localStorage.removeItem("user");
+  };
 
   return (
     <AuthContext.Provider

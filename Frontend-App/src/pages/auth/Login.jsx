@@ -74,8 +74,12 @@ const Login = () => {
     try {
       await new Promise((r) => setTimeout(r, 650));
       login(email.trim(), password.trim());
-      toast.success("Welcome back!");
-      navigate(from, { replace: true });
+      if (isAuthenticated) {
+        toast.success("Welcome back!");
+        navigate(from, { replace: true });
+      } else {
+        toast.error("Invalid email or password");
+      }
     } catch {
       toast.error("Couldn't sign you in. Please try again.");
     } finally {

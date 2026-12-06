@@ -70,10 +70,11 @@ const Login = (req, res) => {
         });
         console.log(error);
       } else {
+        const user = results[0];
         if (results.length > 0) {
           res.status(200).json({
             message: "Login successful",
-            user: results[0],
+            user: { name: user.name, email: user.email },
           });
         } else {
           res.status(401).json({
