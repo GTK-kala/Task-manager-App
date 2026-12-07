@@ -9,7 +9,7 @@ const App = () => {
       <AuthProvider>
         <AppRoutes />
         <Toaster
-          position="top-center"
+          position="bottom-center"
           toastOptions={{
             className:
               "!rounded-2xl !bg-surface !text-ink !shadow-lg !text-sm !font-semibold",

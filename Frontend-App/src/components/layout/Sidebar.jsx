@@ -15,7 +15,6 @@ const linkClass = ({ isActive }) =>
 
 const Sidebar = ({ open, onClose }) => {
   const { user, logout } = useAuth();
-
   return (
     <>
       {/* Mobile overlay */}
@@ -85,7 +84,10 @@ const Sidebar = ({ open, onClose }) => {
           <div className="mt-auto pt-8">
             <div className="clay-inset flex items-center gap-3 p-3">
               <div className="clay-accent flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-xs font-extrabold">
-                {user?.initials || "AM"}
+                {user?.name
+                  .split(" ")
+                  .map((n) => n[0])
+                  .join("") || "AM"}
               </div>
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-bold text-ink">

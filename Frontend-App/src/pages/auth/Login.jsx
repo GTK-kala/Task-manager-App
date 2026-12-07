@@ -68,19 +68,23 @@ const Login = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
     if (loading || !validate()) return;
 
     setLoading(true);
+
     try {
       await new Promise((r) => setTimeout(r, 650));
-      login(email.trim(), password.trim());
-      if (isAuthenticated) {
+
+      const success = await login(email.trim(), password.trim());
+
+      if (success) {
         toast.success("Welcome back!");
         navigate(from, { replace: true });
       } else {
         toast.error("Invalid email or password");
       }
-    } catch {
+    } catch (error) {
       toast.error("Couldn't sign you in. Please try again.");
     } finally {
       setLoading(false);

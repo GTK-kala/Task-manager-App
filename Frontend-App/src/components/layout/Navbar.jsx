@@ -60,7 +60,10 @@ const Navbar = ({ onMenuClick }) => {
               rounded-2xl text-xs font-extrabold outline-none
               focus-visible:ring-2 focus-visible:ring-accent/50"
           >
-            {user?.initials || "AM"}
+            {user?.name
+              .split(" ")
+              .map((n) => n[0])
+              .join("") || "AM"}
           </Link>
         </div>
       </div>
