@@ -52,7 +52,10 @@ const Settings = () => {
 
         <div className="mt-5 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
           <div className="clay-accent flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl text-lg font-extrabold">
-            {user?.initials || "AM"}
+            {user?.name
+              .split(" ")
+              .map((n) => n[0])
+              .join("") || "AM"}
           </div>
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2">

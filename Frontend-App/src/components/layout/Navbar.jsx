@@ -46,7 +46,7 @@ const Navbar = ({ onMenuClick }) => {
 
           <button
             aria-label="Notifications"
-            className="clay-sm clay-press relative hidden h-11 w-11 items-center justify-center
+            className="clay-sm clay-press cursor-pointer relative hidden h-11 w-11 items-center justify-center
               text-ink outline-none focus-visible:ring-2 focus-visible:ring-accent/50 sm:flex"
           >
             <FiBell className="h-5 w-5" />

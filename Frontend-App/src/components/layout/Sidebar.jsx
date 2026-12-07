@@ -15,6 +15,7 @@ const linkClass = ({ isActive }) =>
 
 const Sidebar = ({ open, onClose }) => {
   const { user, logout } = useAuth();
+
   return (
     <>
       {/* Mobile overlay */}
@@ -100,7 +101,7 @@ const Sidebar = ({ open, onClose }) => {
               <button
                 onClick={logout}
                 aria-label="Log out"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-muted
+                className="flex h-9 w-9 shrink-0 items-center justify-center cursor-pointer rounded-xl text-muted
                   transition-colors hover:bg-red-500/10 hover:text-red-500"
               >
                 <FiLogOut className="h-4 w-4" />
