@@ -1,9 +1,12 @@
 import cors from "cors";
+import dotenv from "dotenv";
 import express from "express";
 import bodyParser from "body-parser";
 import AccountRouter from "./routes/accountRoutes.js";
 
-const port = 3001;
+dotenv.config();
+
+const port = process.env.PORT || 3001;
 const app = express();
 
 app.use(cors());

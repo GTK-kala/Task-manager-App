@@ -1,3 +1,5 @@
+import jwt from "jsonwebtoken";
+import bcryptjs from "bcryptjs";
 import connection from "../config/db.js";
 
 const Register = (req, res) => {
@@ -21,13 +23,14 @@ const Register = (req, res) => {
             message: "Email already exists",
           });
         } else {
+          const hashedPassword = bcryptjs.hashSync(password, 10);
           const insertSql = `INSERT INTO
                     users (name, email, password_hash)
                 VALUES
                     (?, ?, ?)`;
           connection.query(
             insertSql,
-            [name, email, password],
+            [name, email, hashedPassword],
             (error, results) => {
               if (error) {
                 res.status(500).json({
@@ -61,9 +64,8 @@ const Login = (req, res) => {
         FROM
             users
         WHERE
-            email = ? AND password_hash = ?`;
-
-    connection.query(sql, [email, password], (error, results) => {
+            email = ?`;
+    connection.query(sql, [email], (error, results) => {
       if (error) {
         res.status(500).json({
           message: "Internal server error",
@@ -71,11 +73,30 @@ const Login = (req, res) => {
         console.log(error);
       } else {
         const user = results[0];
-        if (results.length > 0) {
-          res.status(200).json({
-            message: "Login successful",
-            user: { name: user.name, email: user.email },
-          });
+        const isMatch = bcryptjs.compareSync(password, user.password_hash);
+        if (results.length > 0 && isMatch) {
+          const token = jwt.sign(
+            {
+              id: user.id,
+              email: user.email,
+              name: user.name,
+            },
+            process.env.JWT_SECRET,
+            { expiresIn: process.env.JWT_EXPIRES },
+          );
+
+          const cookie = {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === "development",
+            sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+          };
+          res
+            .status(200)
+            .cookie("token", token, cookie)
+            .json({
+              message: "Login successful",
+              user: { name: user.name, email: user.email },
+            });
         } else {
           res.status(401).json({
             message: "Invalid email or password",
