@@ -84,11 +84,11 @@ const Login = (req, res) => {
             process.env.JWT_SECRET,
             { expiresIn: process.env.JWT_EXPIRES },
           );
-
+          const isProduction = process.env.NODE_ENV === "production";
           const cookie = {
             httpOnly: true,
-            secure: process.env.NODE_ENV === "development",
-            sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+            secure: isProduction,
+            sameSite: isProduction ? "none" : "lax",
           };
           res
             .status(200)
