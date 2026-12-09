@@ -95,8 +95,11 @@ const Login = (req, res) => {
             .cookie("token", token, cookie)
             .json({
               message: "Login successful",
-              user: { name: user.name, email: user.email },
-              token: token,
+              user: {
+                id: user.id,
+                name: user.name,
+                email: user.email,
+              },
             });
         } else {
           res.status(401).json({

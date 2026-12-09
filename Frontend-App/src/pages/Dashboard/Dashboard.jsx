@@ -13,6 +13,8 @@ import { useAuth } from "../../context/AuthContext";
 import TaskItem from "../../components/dashboard/TaskItem";
 import TaskModal from "../../components/dashboard/TaskModal";
 import ProgressRing from "../../components/common/ProgressRing";
+import { useEffect } from "react";
+import { GetTasks } from "../../services/taskService";
 
 const INITIAL_TASKS = [
   {
@@ -133,6 +135,21 @@ const Dashboard = () => {
     month: "long",
     day: "numeric",
   });
+
+  useEffect(() => {
+    const user = JSON.parse(localStorage.getItem("user"));
+    if (user) {
+      GetTasks(user.id)
+        .then((data) => {
+          setTasks(data);
+        })
+        .catch((error) => {
+          console.error("Error fetching tasks:", error);
+        });
+    } else {
+      console.error("User not found in localStorage.");
+    }
+  }, []);
 
   return (
     <div className="animate-fade-up space-y-5">
