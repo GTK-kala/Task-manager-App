@@ -1,9 +1,8 @@
 const BASE_URL = import.meta.env.VITE_API_URL;
 
 export const GetTasks = async (id) => {
-  console.log(id);
   try {
-    const response = await fetch(`${BASE_URL}/tasks?userId=${id}`, {
+    const response = await fetch(`${BASE_URL}/api/tasks/getAll?userId=${id}`, {
       method: "GET",
       headers: {
         "Content-Type": "application/json",

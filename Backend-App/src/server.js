@@ -2,6 +2,7 @@ import cors from "cors";
 import dotenv from "dotenv";
 import express from "express";
 import bodyParser from "body-parser";
+import TaskRouter from "./routes/taskRoutes.js";
 import AccountRouter from "./routes/accountRoutes.js";
 
 dotenv.config();
@@ -23,8 +24,8 @@ app.use(
   }),
 );
 
+app.use("/api/tasks", TaskRouter);
 app.use("/api/users", AccountRouter);
-
 app.listen(port, () => {
   console.log(`app is listening on port ${port}!!`);
 });

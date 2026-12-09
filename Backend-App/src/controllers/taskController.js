@@ -12,9 +12,17 @@ const GetTasks = (req, res) => {
     connection.query(sql, [userId], (error, results) => {
       if (error) {
         console.error("Error fetching tasks:", error);
-        res.status(500).json({ error: "Internal Server Error" });
+        res.status(500).json({
+          error: "Internal Server Error",
+        });
       } else {
-        res.status(200).json(results);
+        if (results.length === 0) {
+          res.status(404).json({
+            error: "No tasks found for the specified user",
+          });
+        } else {
+          res.status(200).json(results);
+        }
       }
     });
   } catch (error) {
