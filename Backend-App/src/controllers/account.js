@@ -96,6 +96,7 @@ const Login = (req, res) => {
             .json({
               message: "Login successful",
               user: { name: user.name, email: user.email },
+              token: token,
             });
         } else {
           res.status(401).json({

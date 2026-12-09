@@ -29,6 +29,7 @@ export const AuthProvider = ({ children }) => {
             "Content-Type": "application/json",
           },
           body: JSON.stringify({ email, password }),
+          credentials: "include",
         });
         if (!res.ok) {
           console.log("Invalid email or password");
