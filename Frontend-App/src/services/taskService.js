@@ -16,3 +16,25 @@ export const GetTasks = async (id) => {
     throw error;
   }
 };
+
+export const CreateTask = async (taskData) => {
+  console.log(taskData);
+  // try {
+  //   const response = await fetch(
+  //     `${BASE_URL}/api/tasks/create?userId=${userId}`,
+  //     {
+  //       method: "POST",
+  //       headers: {
+  //         "Content-Type": "application/json",
+  //       },
+  //       credentials: "include",
+  //       body: JSON.stringify(taskData),
+  //     },
+  //   );
+  //   const data = await response.json();
+  //   return data;
+  // } catch (error) {
+  //   console.error("Error creating task:", error);
+  //   throw error;
+  // }
+};

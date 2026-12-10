@@ -1,12 +1,15 @@
 import { useState } from "react";
 import Modal from "../common/Modal";
 import Button from "../common/Button";
+import { CreateTask } from "../../services/taskService";
+import { useAuth } from "../../context/AuthContext";
 
 const fieldClass =
   "clay-inset w-full px-4 py-3 text-sm font-medium text-ink outline-none " +
   "placeholder:text-muted focus-visible:ring-2 focus-visible:ring-accent/40";
 
 const TaskModal = ({ open, onClose, onCreate }) => {
+  const { user } = useAuth();
   const [title, setTitle] = useState("");
   const [project, setProject] = useState("Design");
   const [priority, setPriority] = useState("medium");
@@ -19,17 +22,29 @@ const TaskModal = ({ open, onClose, onCreate }) => {
     setDue("");
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!title.trim()) return;
-    onCreate({
-      title: title.trim(),
-      project,
-      priority,
-      due: due || "No date",
-    });
-    reset();
-    onClose();
+    try {
+      onCreate({
+        title: title.trim(),
+        project,
+        priority,
+        due: due || "No date",
+      });
+      await CreateTask({
+        userId: user?.id,
+        title: title.trim(),
+        project,
+        priority,
+        due: due || "No date",
+      });
+    } catch (error) {
+      console.error("Error creating task:", error);
+    } finally {
+      reset();
+      onClose();
+    }
   };
 
   const handleClose = () => {
@@ -67,7 +82,6 @@ const TaskModal = ({ open, onClose, onCreate }) => {
             className={fieldClass}
           />
         </div>
-
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
             <label className="mb-2 block text-xs font-bold text-muted">

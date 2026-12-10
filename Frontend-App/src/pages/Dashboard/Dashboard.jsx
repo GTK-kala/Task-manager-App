@@ -137,18 +137,17 @@ const Dashboard = () => {
   });
 
   useEffect(() => {
-    const user = JSON.parse(localStorage.getItem("user"));
-    if (user) {
-      GetTasks(user.id)
-        .then((data) => {
-          setTasks(data);
-        })
-        .catch((error) => {
-          console.error("Error fetching tasks:", error);
-        });
-    } else {
-      console.error("User not found in localStorage.");
-    }
+    // if (user) {
+    //   GetTasks(user.id)
+    //     .then((data) => {
+    //       setTasks(data);
+    //     })
+    //     .catch((error) => {
+    //       console.error("Error fetching tasks:", error);
+    //     });
+    // } else {
+    //   console.error("User not found in localStorage.");
+    // }
   }, []);
 
   return (
@@ -319,7 +318,7 @@ const Dashboard = () => {
       <TaskModal
         open={modalOpen}
         onClose={() => setModalOpen(false)}
-        onCreate={addTask}
+        onCreate={(taskData) => addTask(taskData)}
       />
     </div>
   );
