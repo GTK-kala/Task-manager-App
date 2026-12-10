@@ -37,3 +37,38 @@ export const CreateTask = async (taskData) => {
     throw error;
   }
 };
+
+export const UpdateTask = async (taskId, updatedData) => {
+  try {
+    const response = await fetch(`${BASE_URL}/api/tasks/update/${taskId}`, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      credentials: "include",
+      body: JSON.stringify(updatedData),
+    });
+    const data = await response.json();
+    return data;
+  } catch (error) {
+    console.error("Error updating task:", error);
+    throw error;
+  }
+};
+
+export const DeleteTask = async (taskId) => {
+  try {
+    const response = await fetch(`${BASE_URL}/api/tasks/delete/${taskId}`, {
+      method: "DELETE",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      credentials: "include",
+    });
+    const data = await response.json();
+    return data;
+  } catch (error) {
+    console.error("Error deleting task:", error);
+    throw error;
+  }
+};

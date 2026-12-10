@@ -107,7 +107,7 @@ const TaskModal = ({ open, onClose, onCreate }) => {
               Due date
             </label>
             <input
-              type="text"
+              type="datetime-local"
               value={due}
               onChange={(e) => setDue(e.target.value)}
               placeholder="Today, 4:00 PM"

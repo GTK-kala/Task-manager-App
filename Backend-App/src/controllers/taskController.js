@@ -62,4 +62,55 @@ const CreateTask = (req, res) => {
   }
 };
 
-export { GetTasks, CreateTask };
+const UpdateTask = (req, res) => {
+  try {
+    const { taskId } = req.params;
+    const { title, project, priority, due } = req.body;
+    const sql = `UPDATE tasks
+        SET title = ?, project = ?, priority = ?, due = ?
+        WHERE id = ?`;
+    connection.query(
+      sql,
+      [title, project, priority, due, taskId],
+      (error, results) => {
+        if (error) {
+          console.error("Error updating task:", error);
+          res.status(500).json({
+            error: "Internal Server Error",
+          });
+        } else {
+          res.status(200).json({
+            message: "Task updated successfully",
+          });
+        }
+      },
+    );
+  } catch (error) {
+    console.error("Error updating task:", error);
+    res.status(500).json({ error: "Internal Server Error" });
+  }
+};
+
+const DeleteTask = (req, res) => {
+  try {
+    const { taskId } = req.params;
+    const sql = `DELETE FROM tasks WHERE id = ?`;
+    connection.query(sql, [taskId], (error, results) => {
+      if (error) {
+        console.error("Error deleting task:", error);
+        res.status(500).json({
+          error: "Internal Server Error",
+        });
+      } else {
+        res.status(200).json({
+          message: "Task deleted successfully",
+        });
+      }
+    });
+  } catch (error) {
+    console.error("Error deleting task:", error);
+    res.status(500).json({ error: "Internal Server Error" });
+  }
+};
+
+export { GetTasks, CreateTask, UpdateTask, DeleteTask };
