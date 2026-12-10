@@ -31,4 +31,35 @@ const GetTasks = (req, res) => {
   }
 };
 
-export { GetTasks };
+const CreateTask = (req, res) => {
+  try {
+    const { userId } = req.query;
+    const { title, project, priority, due } = req.body;
+    const sql = `INSERT INTO
+            tasks (user_id, title, project, priority, due)
+        VALUES
+            (?, ?, ?, ?, ?)`;
+    connection.query(
+      sql,
+      [userId, title, project, priority, due],
+      (error, results) => {
+        if (error) {
+          console.error("Error creating task:", error);
+          res.status(500).json({
+            error: "Internal Server Error",
+          });
+        } else {
+          res.status(201).json({
+            message: "Task created successfully",
+            taskId: results.insertId,
+          });
+        }
+      },
+    );
+  } catch (error) {
+    console.error("Error creating task:", error);
+    res.status(500).json({ error: "Internal Server Error" });
+  }
+};
+
+export { GetTasks, CreateTask };
