@@ -3,6 +3,8 @@ import Modal from "../common/Modal";
 import Button from "../common/Button";
 import { CreateTask } from "../../services/taskService";
 import { useAuth } from "../../context/AuthContext";
+import { useEffect } from "react";
+import { GetProjects } from "../../services/projectService";
 
 const fieldClass =
   "clay-inset w-full px-4 py-3 text-sm font-medium text-ink outline-none " +
@@ -51,6 +53,21 @@ const TaskModal = ({ open, onClose, onCreate }) => {
     reset();
     onClose();
   };
+
+  useEffect(() => {
+    const userId = user?.id;
+    if (open && userId) {
+      GetProjects(userId)
+        .then((projects) => {
+          if (projects.length > 0) {
+            setProject(projects[0].name);
+          }
+        })
+        .catch((error) => {
+          console.error("Error fetching projects:", error);
+        });
+    }
+  }, [open]);
 
   return (
     <Modal
