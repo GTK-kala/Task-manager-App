@@ -1,6 +1,6 @@
+import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 import { createContext, useContext, useState, useEffect } from "react";
-import toast from "react-hot-toast";
 
 const AuthContext = createContext(null);
 const readUser = () => {

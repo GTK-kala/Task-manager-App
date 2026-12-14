@@ -1,14 +1,20 @@
-import { useState } from "react";
 import Modal from "../common/Modal";
 import Button from "../common/Button";
-import { CreateTask } from "../../services/taskService";
+import { useState, useEffect } from "react";
 import { useAuth } from "../../context/AuthContext";
-import { useEffect } from "react";
+import { CreateTask } from "../../services/taskService";
 import { GetProjects } from "../../services/projectService";
 
 const fieldClass =
   "clay-inset w-full px-4 py-3 text-sm font-medium text-ink outline-none " +
   "placeholder:text-muted focus-visible:ring-2 focus-visible:ring-accent/40";
+
+const FALLBACK_PROJECTS = [
+  { id: "fallback-1", name: "Design" },
+  { id: "fallback-2", name: "Engineering" },
+  { id: "fallback-3", name: "Marketing" },
+  { id: "fallback-4", name: "Docs" },
+];
 
 const TaskModal = ({ open, onClose, onCreate }) => {
   const { user } = useAuth();
@@ -16,6 +22,7 @@ const TaskModal = ({ open, onClose, onCreate }) => {
   const [project, setProject] = useState("Design");
   const [priority, setPriority] = useState("medium");
   const [due, setDue] = useState("");
+  const [projects, setProjects] = useState(FALLBACK_PROJECTS);
 
   const reset = () => {
     setTitle("");
@@ -56,18 +63,24 @@ const TaskModal = ({ open, onClose, onCreate }) => {
 
   useEffect(() => {
     const userId = user?.id;
-    if (open && userId) {
-      GetProjects(userId)
-        .then((projects) => {
-          if (projects.length > 0) {
-            setProject(projects[0].name);
-          }
-        })
-        .catch((error) => {
-          console.error("Error fetching projects:", error);
-        });
-    }
-  }, [open]);
+    if (!open || !userId) return;
+
+    GetProjects(userId)
+      .then((list) => {
+        if (Array.isArray(list) && list.length > 0) {
+          setProjects(list);
+          setProject(list[0].name);
+        } else {
+          setProjects(FALLBACK_PROJECTS);
+          setProject(FALLBACK_PROJECTS[0].name);
+        }
+      })
+      .catch((error) => {
+        console.error("Error fetching projects:", error);
+        setProjects(FALLBACK_PROJECTS);
+        setProject(FALLBACK_PROJECTS[0].name);
+      });
+  }, [open, user?.id]);
 
   return (
     <Modal
@@ -99,6 +112,7 @@ const TaskModal = ({ open, onClose, onCreate }) => {
             className={fieldClass}
           />
         </div>
+
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
             <label className="mb-2 block text-xs font-bold text-muted">
@@ -109,13 +123,11 @@ const TaskModal = ({ open, onClose, onCreate }) => {
               onChange={(e) => setProject(e.target.value)}
               className={`${fieldClass} appearance-none`}
             >
-              {["Design", "Engineering", "Marketing", "Docs", "Mobile App"].map(
-                (p) => (
-                  <option key={p} value={p}>
-                    {p}
-                  </option>
-                ),
-              )}
+              {projects.map((p) => (
+                <option key={p.id} value={p.name}>
+                  {p.name}
+                </option>
+              ))}
             </select>
           </div>
 

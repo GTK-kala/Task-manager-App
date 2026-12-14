@@ -10,8 +10,8 @@ import {
 import Card from "../../components/common/Card";
 import Button from "../../components/common/Button";
 import { useAuth } from "../../context/AuthContext";
-import TaskItem from "../../components/dashboard/TaskItem";
-import TaskModal from "../../components/dashboard/TaskModal";
+import TaskItem from "../../components/tasks/TaskItem";
+import TaskModal from "../../components/tasks/TaskModal";
 import ProgressRing from "../../components/common/ProgressRing";
 import { useEffect } from "react";
 // import { GetTasks } from "../../services/taskService";
