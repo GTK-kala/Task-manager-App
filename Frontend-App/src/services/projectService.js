@@ -19,3 +19,59 @@ export const GetProjects = async (id) => {
     throw error;
   }
 };
+
+export const CreateProject = async (projectData) => {
+  try {
+    const response = await fetch(`${BASE_URL}/api/projects/create`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(projectData),
+    });
+    const data = await response.json();
+    return data;
+  } catch (error) {
+    console.error("Error creating project:", error);
+    throw error;
+  }
+};
+
+export const UpdateProject = async (projectId, updatedData) => {
+  try {
+    const response = await fetch(
+      `${BASE_URL}/api/projects/update/${projectId}`,
+      {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(updatedData),
+      },
+    );
+    const data = await response.json();
+    return data;
+  } catch (error) {
+    console.error("Error updating project:", error);
+    throw error;
+  }
+};
+
+export const DeleteProject = async (projectId) => {
+  try {
+    const response = await fetch(
+      `${BASE_URL}/api/projects/delete/${projectId}`,
+      {
+        method: "DELETE",
+        headers: {
+          "Content-Type": "application/json",
+        },
+      },
+    );
+    const data = await response.json();
+    return data;
+  } catch (error) {
+    console.error("Error deleting project:", error);
+    throw error;
+  }
+};

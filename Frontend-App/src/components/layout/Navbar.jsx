@@ -6,12 +6,13 @@ import { FiMenu, FiSearch, FiBell } from "react-icons/fi";
 
 const titles = {
   "/dashboard": "Dashboard",
+  "/projects": "Projects",
   "/settings": "Settings",
 };
 
 const Navbar = ({ onMenuClick }) => {
-  const { pathname } = useLocation();
   const { user } = useAuth();
+  const { pathname } = useLocation();
   const [query, setQuery] = useState("");
 
   return (

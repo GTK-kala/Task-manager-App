@@ -7,13 +7,13 @@ import {
   FiAlertCircle,
   FiChevronRight,
 } from "react-icons/fi";
+import { useEffect } from "react";
 import Card from "../../components/common/Card";
 import Button from "../../components/common/Button";
 import { useAuth } from "../../context/AuthContext";
 import TaskItem from "../../components/tasks/TaskItem";
 import TaskModal from "../../components/tasks/TaskModal";
 import ProgressRing from "../../components/common/ProgressRing";
-import { useEffect } from "react";
 // import { GetTasks } from "../../services/taskService";
 
 const INITIAL_TASKS = [

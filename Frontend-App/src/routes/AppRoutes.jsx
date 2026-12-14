@@ -4,6 +4,7 @@ import ProtectedRoute from "./ProtectedRoute";
 import Landing from "../pages/Landing/Landing";
 import Button from "../components/common/Button";
 import Settings from "../pages/Settings/Settings";
+import Projects from "../pages/Projects/Projects";
 import Dashboard from "../pages/Dashboard/Dashboard";
 import { Routes, Route, Link } from "react-router-dom";
 import AppLayout from "../components/layout/AppLayout";
@@ -39,6 +40,7 @@ const AppRoutes = () => (
       }
     >
       <Route path="/dashboard" element={<Dashboard />} />
+      <Route path="/projects" element={<Projects />} />
       <Route path="/settings" element={<Settings />} />
     </Route>
 

@@ -1,10 +1,11 @@
 import Logo from "../common/Logo";
 import { NavLink } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
-import { FiGrid, FiSettings, FiLogOut, FiX } from "react-icons/fi";
+import { FiGrid, FiFolder, FiSettings, FiLogOut, FiX } from "react-icons/fi";
 
 const navItems = [
   { to: "/dashboard", label: "Dashboard", Icon: FiGrid },
+  { to: "/projects", label: "Projects", Icon: FiFolder },
   { to: "/settings", label: "Settings", Icon: FiSettings },
 ];
 
