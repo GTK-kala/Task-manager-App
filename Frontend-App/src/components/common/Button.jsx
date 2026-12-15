@@ -26,7 +26,7 @@ const Button = ({
   return (
     <button
       type={type}
-      className={`inline-flex items-center justify-center whitespace-nowrap outline-none transition
+      className={`inline-flex items-center cursor-pointer justify-center whitespace-nowrap outline-none transition
         focus-visible:ring-2 focus-visible:ring-accent/50 focus-visible:ring-offset-2
         focus-visible:ring-offset-bg disabled:pointer-events-none disabled:opacity-50
         ${variants[variant]} ${sizes[size]} ${className}`}
