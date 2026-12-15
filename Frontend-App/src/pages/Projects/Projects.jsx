@@ -1,11 +1,11 @@
-import { useEffect, useMemo, useState } from "react";
-import { FiPlus, FiFolder, FiCheckCircle, FiPauseCircle } from "react-icons/fi";
 import Card from "../../components/common/Card";
 import Button from "../../components/common/Button";
 import { useAuth } from "../../context/AuthContext";
+import { useEffect, useMemo, useState } from "react";
 import ProjectItem from "../../components/projects/ProjectItem";
 import ProjectModal from "../../components/projects/ProjectModal";
 import { GetProjects, DeleteProject } from "../../services/projectService";
+import { FiPlus, FiFolder, FiCheckCircle, FiPauseCircle } from "react-icons/fi";
 
 const INITIAL_PROJECTS = [
   {

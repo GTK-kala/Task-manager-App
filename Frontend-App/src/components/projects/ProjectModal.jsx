@@ -1,8 +1,8 @@
 import { useState } from "react";
 import Modal from "../common/Modal";
 import Button from "../common/Button";
-import { CreateProject } from "../../services/projectService";
 import { useAuth } from "../../context/AuthContext";
+import { CreateProject } from "../../services/projectService";
 
 const fieldClass =
   "clay-inset w-full px-4 py-3 text-sm font-medium text-ink outline-none " +

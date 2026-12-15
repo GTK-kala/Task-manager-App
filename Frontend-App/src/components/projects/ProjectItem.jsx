@@ -1,6 +1,6 @@
-import { FiCheckCircle, FiCalendar, FiTrash2 } from "react-icons/fi";
-import Badge from "../common/Badge";
 import Card from "../common/Card";
+import Badge from "../common/Badge";
+import { FiCheckCircle, FiCalendar, FiTrash2 } from "react-icons/fi";
 
 const colorBar = {
   accent: "bg-accent",

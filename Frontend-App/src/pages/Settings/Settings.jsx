@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
 import {
   FiUser,
   FiMail,
@@ -9,6 +8,7 @@ import {
   FiSun,
   FiMoon,
 } from "react-icons/fi";
+import { useNavigate } from "react-router-dom";
 import Card from "../../components/common/Card";
 import Badge from "../../components/common/Badge";
 import Button from "../../components/common/Button";

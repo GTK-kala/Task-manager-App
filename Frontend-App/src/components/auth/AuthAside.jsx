@@ -1,5 +1,5 @@
-import { FiCheck, FiZap, FiTarget, FiTrendingUp } from "react-icons/fi";
 import Card from "../common/Card";
+import { FiCheck, FiZap, FiTarget, FiTrendingUp } from "react-icons/fi";
 
 const highlights = [
   { Icon: FiZap, text: "Capture tasks in a single tap" },
