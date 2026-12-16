@@ -22,13 +22,16 @@ export const GetProjects = async (id) => {
 
 export const CreateProject = async (projectData) => {
   try {
-    const response = await fetch(`${BASE_URL}/api/projects/create`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
+    const response = await fetch(
+      `${BASE_URL}/api/projects/create?userId=${projectData.userId}`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(projectData),
       },
-      body: JSON.stringify(projectData),
-    });
+    );
     const data = await response.json();
     return data;
   } catch (error) {

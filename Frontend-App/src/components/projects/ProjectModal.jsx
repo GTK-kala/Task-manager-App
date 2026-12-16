@@ -46,11 +46,9 @@ const ProjectModal = ({ open, onClose, onCreate }) => {
     const payload = {
       name: name.trim(),
       description: description.trim(),
-      color,
       status,
       due: due || "No date",
-      progress: 0,
-      tasks: 0,
+      color,
     };
 
     try {

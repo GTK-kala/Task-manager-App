@@ -6,6 +6,6 @@ import {
 
 const router = express.Router();
 
-router.get("/projects", GetProjects);
-router.post("/projects", CreateProject);
+router.get("/getAll", GetProjects);
+router.post("/create", CreateProject);
 export default router;

@@ -32,14 +32,15 @@ const GetProjects = async (req, res) => {
 const CreateProject = (req, res) => {
   try {
     const { userId } = req.query;
-    const { name, description, status, due_date, color } = req.body;
+    const { name, description, status, due, color } = req.body;
+    console.log(name, description, status, due, color);
     const sql = `INSERT INTO
             projects (
                 user_id,
                 name,
                 description,
                 status,
-                due_date,
+                due_at,
                 color
             )
         VALUES
@@ -47,7 +48,7 @@ const CreateProject = (req, res) => {
 
     connection.query(
       sql,
-      [userId, name, description, status, due_date, color],
+      [userId, name, description, status, due, color],
       (error, results) => {
         if (error) {
           console.error("Error creating project:", error);
@@ -59,7 +60,7 @@ const CreateProject = (req, res) => {
             name,
             description,
             status,
-            due_date,
+            due_at,
           });
         }
       },
