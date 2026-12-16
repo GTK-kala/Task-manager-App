@@ -4,6 +4,7 @@ import express from "express";
 import bodyParser from "body-parser";
 import TaskRouter from "./routes/taskRoutes.js";
 import AccountRouter from "./routes/accountRoutes.js";
+import ProjectRouter from "./routes/projectRoutes.js";
 
 dotenv.config();
 
@@ -26,6 +27,7 @@ app.use(
 
 app.use("/api/tasks", TaskRouter);
 app.use("/api/users", AccountRouter);
+app.use("/api/projects", ProjectRouter);
 app.listen(port, () => {
   console.log(`app is listening on port ${port}!!`);
 });
