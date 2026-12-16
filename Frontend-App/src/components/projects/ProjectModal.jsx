@@ -19,7 +19,7 @@ const COLORS = [
 
 const STATUSES = [
   { key: "active", label: "Active" },
-  { key: "on_hold", label: "On hold" },
+  { key: "on_hold", label: "Hold" },
   { key: "completed", label: "Completed" },
 ];
 

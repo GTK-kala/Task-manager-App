@@ -14,7 +14,13 @@ const GetProjects = async (req, res) => {
         console.error("Error fetching projects:", error);
         res.status(500).json({ error: "Failed to fetch projects" });
       } else {
-        res.json(results);
+        if (results.length === 0) {
+          res.status(404).json({
+            error: "No projects found for the specified user",
+          });
+        } else {
+          res.status(200).json(results);
+        }
       }
     });
   } catch (error) {
@@ -23,4 +29,45 @@ const GetProjects = async (req, res) => {
   }
 };
 
-export { GetProjects };
+const CreateProject = (req, res) => {
+  try {
+    const { userId } = req.query;
+    const { name, description, status, due_date, color } = req.body;
+    const sql = `INSERT INTO
+            projects (
+                user_id,
+                name,
+                description,
+                status,
+                due_date,
+                color
+            )
+        VALUES
+            (?, ?, ?, ?, ?, ?)`;
+
+    connection.query(
+      sql,
+      [userId, name, description, status, due_date, color],
+      (error, results) => {
+        if (error) {
+          console.error("Error creating project:", error);
+          res.status(500).json({ error: "Failed to create project" });
+        } else {
+          res.status(201).json({
+            id: results.insertId,
+            userId,
+            name,
+            description,
+            status,
+            due_date,
+          });
+        }
+      },
+    );
+  } catch (error) {
+    console.error("Error creating project:", error);
+    res.status(500).json({ error: "Failed to create project" });
+  }
+};
+
+export { GetProjects, CreateProject };
