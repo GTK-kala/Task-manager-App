@@ -33,7 +33,6 @@ const CreateProject = (req, res) => {
   try {
     const { userId } = req.query;
     const { name, description, status, due, color } = req.body;
-    console.log(name, description, status, due, color);
     const sql = `INSERT INTO
             projects (
                 user_id,
@@ -55,12 +54,8 @@ const CreateProject = (req, res) => {
           res.status(500).json({ error: "Failed to create project" });
         } else {
           res.status(201).json({
-            id: results.insertId,
-            userId,
-            name,
-            description,
-            status,
-            due_at,
+            message: "Project created successfully",
+            projectId: results.insertId,
           });
         }
       },

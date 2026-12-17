@@ -1,4 +1,5 @@
 import { useState } from "react";
+import toast from "react-hot-toast";
 import Modal from "../common/Modal";
 import Button from "../common/Button";
 import { useAuth } from "../../context/AuthContext";
@@ -53,8 +54,12 @@ const ProjectModal = ({ open, onClose, onCreate }) => {
 
     try {
       onCreate(payload);
-      await CreateProject({ userId: user?.id, ...payload });
+      const project = await CreateProject({ userId: user?.id, ...payload });
+      if (project.message) {
+        toast.success("Project created successfully!");
+      }
     } catch (error) {
+      toast.error("Failed to create project.");
       console.error("Error creating project:", error);
     } finally {
       reset();
