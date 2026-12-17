@@ -66,4 +66,63 @@ const CreateProject = (req, res) => {
   }
 };
 
-export { GetProjects, CreateProject };
+const UpdateProject = (req, res) => {
+  try {
+    const { projectId } = req.params;
+    const { name, description, status, due, color } = req.body;
+    const sql = `UPDATE
+            projects
+        SET
+            name = ?,
+            description = ?,
+            status = ?,
+            due_at = ?,
+            color = ?
+        WHERE
+            id = ?`;
+
+    connection.query(
+      sql,
+      [name, description, status, due, color, projectId],
+      (error, results) => {
+        if (error) {
+          console.error("Error updating project:", error);
+          res.status(500).json({ error: "Failed to update project" });
+        } else {
+          res.status(200).json({
+            message: "Project updated successfully",
+          });
+        }
+      },
+    );
+  } catch (error) {
+    console.error("Error updating project:", error);
+    res.status(500).json({ error: "Failed to update project" });
+  }
+};
+
+const DeleteProject = (req, res) => {
+  try {
+    const { projectId } = req.params;
+    const sql = `DELETE FROM
+            projects
+        WHERE
+            id = ?`;
+
+    connection.query(sql, [projectId], (error, results) => {
+      if (error) {
+        console.error("Error deleting project:", error);
+        res.status(500).json({ error: "Failed to delete project" });
+      } else {
+        res.status(200).json({
+          message: "Project deleted successfully",
+        });
+      }
+    });
+  } catch (error) {
+    console.error("Error deleting project:", error);
+    res.status(500).json({ error: "Failed to delete project" });
+  }
+};
+
+export { GetProjects, CreateProject, UpdateProject, DeleteProject };
