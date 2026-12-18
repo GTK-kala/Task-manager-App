@@ -1,5 +1,47 @@
 import connection from "../config/db.js";
 
+const GetUser = (req, res) => {
+  try {
+    // Get authenticated user ID from middleware
+    const userId = req.userId;
+    const sql = `SELECT
+            id,
+            name,
+            email
+        FROM
+            users
+        WHERE
+            id = ?`;
+    connection.query(sql, [userId], (error, results) => {
+      if (error) {
+        console.error("Error fetching user:", error);
+        return res.status(500).json({
+          success: false,
+          message: "Internal server error",
+        });
+      }
+      if (results.length === 0) {
+        return res.status(404).json({
+          success: false,
+          message: "User not found",
+        });
+      }
+
+      return res.status(200).json({
+        success: true,
+        user: results[0],
+      });
+    });
+  } catch (error) {
+    console.error("Get current user error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Internal server error",
+    });
+  }
+};
+
 const UpdateUser = (req, res) => {
   try {
     const { userId } = req.params;
@@ -45,4 +87,4 @@ const DeleteUser = (req, res) => {
   }
 };
 
-export { UpdateUser, DeleteUser };
+export { GetUser, UpdateUser, DeleteUser };
