@@ -4,7 +4,13 @@ const UpdateUser = (req, res) => {
   try {
     const { userId } = req.params;
     const { name, email, password } = req.body;
-    const sql = `UPDATE users SET name = ?, email = ?, password = ? WHERE id = ?`;
+    const sql = `UPDATE users
+        SET
+            name = ?,
+            email = ?,
+            password = ?
+        WHERE
+            id = ?`;
     connection.query(sql, [name, email, password, userId], (error, results) => {
       if (error) {
         console.error("Error updating user:", error);
@@ -22,7 +28,9 @@ const UpdateUser = (req, res) => {
 const DeleteUser = (req, res) => {
   try {
     const { userId } = req.params;
-    const sql = `DELETE FROM users WHERE id = ?`;
+    const sql = `DELETE FROM users
+        WHERE
+            id = ?`;
     connection.query(sql, [userId], (error, results) => {
       if (error) {
         console.error("Error deleting user:", error);

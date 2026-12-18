@@ -67,8 +67,13 @@ const UpdateTask = (req, res) => {
     const { taskId } = req.params;
     const { title, project, priority, due } = req.body;
     const sql = `UPDATE tasks
-        SET title = ?, project = ?, priority = ?, due = ?
-        WHERE id = ?`;
+        SET
+            title = ?,
+            project = ?,
+            priority = ?,
+            due = ?
+        WHERE
+            id = ?`;
     connection.query(
       sql,
       [title, project, priority, due, taskId],
@@ -94,7 +99,9 @@ const UpdateTask = (req, res) => {
 const DeleteTask = (req, res) => {
   try {
     const { taskId } = req.params;
-    const sql = `DELETE FROM tasks WHERE id = ?`;
+    const sql = `DELETE FROM tasks
+        WHERE
+            id = ?`;
     connection.query(sql, [taskId], (error, results) => {
       if (error) {
         console.error("Error deleting task:", error);

@@ -3,83 +3,127 @@ import { useNavigate } from "react-router-dom";
 import { createContext, useContext, useState, useEffect } from "react";
 
 const AuthContext = createContext(null);
-const readUser = () => {
-  const user = localStorage.getItem("user");
-  return user ? JSON.parse(user) : null;
-};
 
 export const AuthProvider = ({ children }) => {
   const BASE_URL = import.meta.env.VITE_API_URL;
-  const [user, setUser] = useState(readUser);
   const navigate = useNavigate();
-  useEffect(() => {
-    if (user) {
-      localStorage.setItem("user", JSON.stringify(user));
-    }
-  }, [user]);
 
+  const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  // Check authentication when application starts
+  useEffect(() => {
+    const checkAuth = async () => {
+      try {
+        const res = await fetch(`${BASE_URL}/api/users/me`, {
+          credentials: "include",
+        });
+
+        if (res.ok) {
+          const data = await res.json();
+          setUser(data.user);
+        } else {
+          setUser(null);
+        }
+      } catch (error) {
+        console.error("Authentication error:", error);
+        setUser(null);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    checkAuth();
+  }, [BASE_URL]);
+
+  // Login
   const login = async (email, password) => {
     try {
       if (!email || !password) {
         throw new Error("All fields are required");
-      } else {
-        const res = await fetch(`${BASE_URL}/api/users/login`, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({ email, password }),
-          credentials: "include",
-        });
-        if (!res.ok) {
-          console.log("Invalid email or password");
-          return false;
-        } else {
-          const userData = await res.json();
-          setUser(userData.user);
-          return true;
-        }
       }
+
+      const res = await fetch(`${BASE_URL}/api/users/login`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        credentials: "include",
+        body: JSON.stringify({ email, password }),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        throw new Error(data.message || "Invalid email or password");
+      }
+
+      setUser(data.user);
+      return true;
     } catch (error) {
-      console.log("Login error:", error);
+      toast.error(error.message || "Login failed");
       return false;
     }
   };
 
+  // Register
   const register = async ({ name, email, password }) => {
     try {
       if (!name || !email || !password) {
         throw new Error("All fields are required");
-      } else {
-        const res = await fetch(`${BASE_URL}/api/users/register`, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({ name, email, password }),
-        });
-        if (!res.ok) {
-          toast.error("Registration failed");
-        } else {
-          const userData = await res.json();
-          navigate("/login");
-          return true;
-        }
       }
+
+      const res = await fetch(`${BASE_URL}/api/users/register`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ name, email, password }),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        throw new Error(data.message || "Registration failed");
+      }
+
+      navigate("/login");
+      return true;
     } catch (error) {
-      toast.error("An error occurred during registration");
+      toast.error(error.message || "Registration failed");
       return false;
     }
   };
 
-  const logout = () => {
-    setUser(null);
-    localStorage.removeItem("user");
+  // Logout
+  const logout = async () => {
+    try {
+      const res = await fetch(`${BASE_URL}/api/users/logout`, {
+        method: "POST",
+        credentials: "include",
+      });
+
+      if (!res.ok) {
+        throw new Error("Logout failed");
+      }
+
+      setUser(null);
+      navigate("/login");
+    } catch (error) {
+      toast.error(error.message || "Logout failed");
+    }
   };
 
   return (
     <AuthContext.Provider
-      value={{ user, isAuthenticated: Boolean(user), login, register, logout }}
+      value={{
+        user,
+        loading,
+        isAuthenticated: Boolean(user),
+        login,
+        register,
+        logout,
+      }}
     >
       {children}
     </AuthContext.Provider>
@@ -88,6 +132,10 @@ export const AuthProvider = ({ children }) => {
 
 export const useAuth = () => {
   const ctx = useContext(AuthContext);
-  if (!ctx) throw new Error("useAuth must be used inside <AuthProvider>");
+
+  if (!ctx) {
+    throw new Error("useAuth must be used inside AuthProvider");
+  }
+
   return ctx;
 };
