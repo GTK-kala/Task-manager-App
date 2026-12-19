@@ -18,24 +18,25 @@ export const GetTasks = async (id) => {
 };
 
 export const CreateTask = async (taskData) => {
-  try {
-    const response = await fetch(
-      `${BASE_URL}/api/tasks/create?userId=${taskData.userId}`,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        credentials: "include",
-        body: JSON.stringify(taskData),
-      },
-    );
-    const data = await response.json();
-    return data;
-  } catch (error) {
-    console.error("Error creating task:", error);
-    throw error;
-  }
+  console.log(taskData);
+  // try {
+  //   const response = await fetch(
+  //     `${BASE_URL}/api/tasks/create?userId=${taskData.userId}`,
+  //     {
+  //       method: "POST",
+  //       headers: {
+  //         "Content-Type": "application/json",
+  //       },
+  //       credentials: "include",
+  //       body: JSON.stringify(taskData),
+  //     },
+  //   );
+  //   const data = await response.json();
+  //   return data;
+  // } catch (error) {
+  //   console.error("Error creating task:", error);
+  //   throw error;
+  // }
 };
 
 export const UpdateTask = async (taskId, updatedData) => {

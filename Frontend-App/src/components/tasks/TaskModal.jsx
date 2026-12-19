@@ -19,7 +19,7 @@ const FALLBACK_PROJECTS = [
 const TaskModal = ({ open, onClose, onCreate }) => {
   const { user } = useAuth();
   const [title, setTitle] = useState("");
-  const [project, setProject] = useState("Design");
+  const [project, setProject] = useState({ id: "fallback-1", name: "Design" });
   const [priority, setPriority] = useState("medium");
   const [due, setDue] = useState("");
   const [projects, setProjects] = useState(FALLBACK_PROJECTS);
@@ -69,16 +69,16 @@ const TaskModal = ({ open, onClose, onCreate }) => {
       .then((list) => {
         if (Array.isArray(list) && list.length > 0) {
           setProjects(list);
-          setProject(list[0].name);
+          setProject({ id: list[0].id, name: list[0].name });
         } else {
           setProjects(FALLBACK_PROJECTS);
-          setProject(FALLBACK_PROJECTS[0].name);
+          setProject(FALLBACK_PROJECTS[0]);
         }
       })
       .catch((error) => {
         console.error("Error fetching projects:", error);
         setProjects(FALLBACK_PROJECTS);
-        setProject(FALLBACK_PROJECTS[0].name);
+        setProject(FALLBACK_PROJECTS[0]);
       });
   }, [open, user?.id]);
 
