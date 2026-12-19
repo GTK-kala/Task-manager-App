@@ -26,7 +26,7 @@ const TaskModal = ({ open, onClose, onCreate }) => {
 
   const reset = () => {
     setTitle("");
-    setProject("Design");
+    setProject(projects[0]);
     setPriority("medium");
     setDue("");
   };
@@ -44,9 +44,9 @@ const TaskModal = ({ open, onClose, onCreate }) => {
       await CreateTask({
         userId: user?.id,
         title: title.trim(),
-        project,
+        projectId: project.id,
         priority,
-        due: due || "No date",
+        due: due || null,
       });
     } catch (error) {
       console.error("Error creating task:", error);
@@ -119,12 +119,18 @@ const TaskModal = ({ open, onClose, onCreate }) => {
               Project
             </label>
             <select
-              value={project}
-              onChange={(e) => setProject(e.target.value)}
+              value={project.id}
+              onChange={(e) => {
+                const selectedProject = projects.find(
+                  (p) => p.id === e.target.value,
+                );
+
+                setProject(selectedProject);
+              }}
               className={`${fieldClass} appearance-none`}
             >
               {projects.map((p) => (
-                <option key={p.id} value={p.name}>
+                <option key={p.id} value={p.id}>
                   {p.name}
                 </option>
               ))}

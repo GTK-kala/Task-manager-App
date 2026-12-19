@@ -34,14 +34,14 @@ const GetTasks = (req, res) => {
 const CreateTask = (req, res) => {
   try {
     const { userId } = req.query;
-    const { title, project, priority, due } = req.body;
+    const { title, projectId, priority, due } = req.body;
     const sql = `INSERT INTO
-            tasks (user_id, title, project, priority, due)
+            tasks (user_id, title, project_id, priority, due_at)
         VALUES
             (?, ?, ?, ?, ?)`;
     connection.query(
       sql,
-      [userId, title, project, priority, due],
+      [userId, title, projectId, priority, due],
       (error, results) => {
         if (error) {
           console.error("Error creating task:", error);

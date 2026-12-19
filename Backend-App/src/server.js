@@ -2,6 +2,7 @@ import cors from "cors";
 import dotenv from "dotenv";
 import express from "express";
 import bodyParser from "body-parser";
+import cookieParser from "cookie-parser";
 import TaskRouter from "./routes/taskRoutes.js";
 import AccountRouter from "./routes/accountRoutes.js";
 import ProjectRouter from "./routes/projectRoutes.js";
@@ -18,6 +19,7 @@ app.use(
   }),
 );
 app.use(express.json());
+app.use(cookieParser());
 app.use(bodyParser.json());
 app.use(
   bodyParser.urlencoded({

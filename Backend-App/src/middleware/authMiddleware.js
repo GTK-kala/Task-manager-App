@@ -1,18 +1,23 @@
 import jwt from "jsonwebtoken";
-import connection from "../config/db.js";
+// import connection from "../config/db.js";
 
 export const VerifyToken = (req, res, next) => {
-  const token = req.cookies.token;
+  const token = req.cookies?.token;
   if (!token) {
-    return res.status(400).json({
-      message: "No Token Found!!!",
+    return res.status(401).json({
+      message: "No Token Found!",
     });
   }
 
   jwt.verify(token, process.env.JWT_SECRET, (err, decoded) => {
     if (err) {
-      return res.status(403).json({ message: "Invalid or expired token" });
+      console.log("JWT Error:", err.message);
+
+      return res.status(403).json({
+        message: "Invalid or expired token",
+      });
     }
+
     req.user = decoded;
     next();
   });
