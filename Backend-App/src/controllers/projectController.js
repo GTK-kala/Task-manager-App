@@ -4,7 +4,12 @@ const GetProjects = async (req, res) => {
   try {
     const { userId } = req.query;
     const sql = `SELECT
-            *
+            id,
+            name,
+            description,
+            color,
+            status,
+            DATE_FORMAT(due_at, '%b %d') as due
         FROM
             projects
         WHERE
@@ -19,7 +24,10 @@ const GetProjects = async (req, res) => {
             error: "No projects found for the specified user",
           });
         } else {
-          res.status(200).json(results);
+          res.status(200).json({
+            message: "All Projects",
+            projects: results,
+          });
         }
       }
     });

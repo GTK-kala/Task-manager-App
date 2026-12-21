@@ -8,13 +8,15 @@ import {
   FiArrowRight,
 } from "react-icons/fi";
 import { Link } from "react-router-dom";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Card from "../../components/common/Card";
 import Badge from "../../components/common/Badge";
 import { useAuth } from "../../context/AuthContext";
 import Button from "../../components/common/Button";
+import { GetTasks } from "../../services/taskService";
 import TaskItem from "../../components/tasks/TaskItem";
 import TaskModal from "../../components/tasks/TaskModal";
+import { GetProjects } from "../../services/projectService";
 import ProgressRing from "../../components/common/ProgressRing";
 import ProjectModal from "../../components/projects/ProjectModal";
 
@@ -249,6 +251,18 @@ const Dashboard = () => {
   });
 
   const previewProjects = projects.slice(0, 3);
+
+  useEffect(() => {
+    const user = JSON.parse(localStorage.getItem("user"));
+    const GetUserData = async (id) => {
+      const tasks = await GetTasks(id);
+      const projects = await GetProjects(id);
+      // console.log(projects);
+      console.log(tasks);
+    };
+
+    GetUserData(user?.id);
+  }, []);
 
   return (
     <div className="animate-fade-up space-y-5">

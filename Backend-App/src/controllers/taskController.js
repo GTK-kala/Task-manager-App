@@ -4,7 +4,11 @@ const GetTasks = (req, res) => {
   try {
     const { userId } = req.query;
     const sql = `SELECT
-            *
+            id,
+            project_id,
+            title,
+            DATE_FORMAT(due_at, '%b %d') as due,
+            priority
         FROM
             tasks
         WHERE
@@ -21,7 +25,10 @@ const GetTasks = (req, res) => {
             error: "No tasks found for the specified user",
           });
         } else {
-          res.status(200).json(results);
+          res.status(200).json({
+            massage: "All Tasks",
+            tasks: results,
+          });
         }
       }
     });
