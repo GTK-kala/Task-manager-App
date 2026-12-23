@@ -4,15 +4,21 @@ const GetTasks = (req, res) => {
   try {
     const { userId } = req.query;
     const sql = `SELECT
-            id,
-            project_id,
-            title,
-            DATE_FORMAT(due_at, '%b %d') as due,
-            priority
+            ROW_NUMBER() OVER (
+                ORDER BY
+                    t.created_at DESC
+            ) AS task_number,
+            t.id,
+            t.project_id,
+            t.title,
+            DATE_FORMAT (t.due_at, '%b %d') AS due,
+            t.priority,
+            p.name
         FROM
-            tasks
+            tasks t
+            LEFT JOIN projects p ON t.project_id = p.id
         WHERE
-            user_id = ?`;
+            t.user_id = ?`;
     connection.query(sql, [userId], (error, results) => {
       if (error) {
         console.error("Error fetching tasks:", error);
