@@ -5,6 +5,10 @@ const GetProjects = async (req, res) => {
     const { userId } = req.query;
     const sql = `SELECT
             t.position,
+            ROW_NUMBER() OVER (
+                ORDER BY
+                    t.created_at DESC
+            ) AS task_number,
             count(*) OVER (
                 PARTITION BY
                     id

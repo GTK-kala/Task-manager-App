@@ -4,6 +4,7 @@ const GetTasks = (req, res) => {
   try {
     const { userId } = req.query;
     const sql = `SELECT
+            t.position,
             ROW_NUMBER() OVER (
                 ORDER BY
                     t.created_at DESC

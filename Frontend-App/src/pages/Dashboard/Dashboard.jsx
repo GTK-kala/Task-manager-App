@@ -257,8 +257,6 @@ const Dashboard = () => {
     const GetUserData = async (id) => {
       const tasks = await GetTasks(id);
       const projects = await GetProjects(id);
-      // console.log(projects);
-      console.log(tasks);
     };
 
     GetUserData(user?.id);
