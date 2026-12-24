@@ -178,7 +178,7 @@ const MiniProjectCard = ({ project }) => {
               </p>
             </div>
             <p className="mt-0.5 truncate text-[11px] font-medium text-muted">
-              {project.tasks} tasks · {project.due}
+              {project.total_tasks} tasks · {project.due}
             </p>
           </div>
           <Badge tone={statusTone[project.status]}>
@@ -206,7 +206,7 @@ const MiniProjectCard = ({ project }) => {
 const Dashboard = () => {
   const { user } = useAuth();
   const [tasks, setTasks] = useState([]);
-  const [projects, setProjects] = useState(INITIAL_PROJECTS);
+  const [projects, setProjects] = useState([]);
   const [filter, setFilter] = useState("all");
   const [taskModalOpen, setTaskModalOpen] = useState(false);
   const [projectModalOpen, setProjectModalOpen] = useState(false);
@@ -258,7 +258,7 @@ const Dashboard = () => {
       const tasks = await GetTasks(id);
       const projects = await GetProjects(id);
       setTasks(tasks?.tasks);
-      // console.log(projects);
+      setProjects(projects?.projects);
     };
 
     GetUserData(user?.id);

@@ -4,7 +4,6 @@ const GetProjects = async (req, res) => {
   try {
     const { userId } = req.query;
     const sql = `SELECT
-            p.position,
             count(t.id) AS total_tasks,
             p.id,
             name,

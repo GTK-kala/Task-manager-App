@@ -7,58 +7,58 @@ import ProjectModal from "../../components/projects/ProjectModal";
 import { GetProjects, DeleteProject } from "../../services/projectService";
 import { FiPlus, FiFolder, FiCheckCircle, FiPauseCircle } from "react-icons/fi";
 
-const INITIAL_PROJECTS = [
-  {
-    id: 1,
-    name: "Mobile App",
-    description: "iOS and Android app redesign with new onboarding.",
-    color: "accent",
-    status: "active",
-    due: "Sep 30",
-    progress: 64,
-    tasks: 8,
-  },
-  {
-    id: 2,
-    name: "Marketing",
-    description: "Q3 campaign, content calendar, and paid ads.",
-    color: "amber",
-    status: "active",
-    due: "Sep 22",
-    progress: 42,
-    tasks: 12,
-  },
-  {
-    id: 3,
-    name: "Engineering",
-    description: "API v2 migration, performance and bug fixes.",
-    color: "violet",
-    status: "active",
-    due: "Oct 12",
-    progress: 78,
-    tasks: 15,
-  },
-  {
-    id: 4,
-    name: "Design",
-    description: "Design system tokens and component library.",
-    color: "emerald",
-    status: "completed",
-    due: "Sep 5",
-    progress: 100,
-    tasks: 10,
-  },
-  {
-    id: 5,
-    name: "Docs",
-    description: "Release notes, onboarding guides and API docs.",
-    color: "cyan",
-    status: "on_hold",
-    due: "Oct 20",
-    progress: 25,
-    tasks: 6,
-  },
-];
+// const INITIAL_PROJECTS = [
+//   {
+//     id: 1,
+//     name: "Mobile App",
+//     description: "iOS and Android app redesign with new onboarding.",
+//     color: "accent",
+//     status: "active",
+//     due: "Sep 30",
+//     progress: 64,
+//     tasks: 8,
+//   },
+//   {
+//     id: 2,
+//     name: "Marketing",
+//     description: "Q3 campaign, content calendar, and paid ads.",
+//     color: "amber",
+//     status: "active",
+//     due: "Sep 22",
+//     progress: 42,
+//     tasks: 12,
+//   },
+//   {
+//     id: 3,
+//     name: "Engineering",
+//     description: "API v2 migration, performance and bug fixes.",
+//     color: "violet",
+//     status: "active",
+//     due: "Oct 12",
+//     progress: 78,
+//     tasks: 15,
+//   },
+//   {
+//     id: 4,
+//     name: "Design",
+//     description: "Design system tokens and component library.",
+//     color: "emerald",
+//     status: "completed",
+//     due: "Sep 5",
+//     progress: 100,
+//     tasks: 10,
+//   },
+//   {
+//     id: 5,
+//     name: "Docs",
+//     description: "Release notes, onboarding guides and API docs.",
+//     color: "cyan",
+//     status: "on_hold",
+//     due: "Oct 20",
+//     progress: 25,
+//     tasks: 6,
+//   },
+// ];
 
 const FILTERS = [
   { key: "all", label: "All" },
@@ -88,7 +88,7 @@ const StatCard = ({ Icon, label, value, hint, accent }) => (
 
 const Projects = () => {
   const { user } = useAuth();
-  const [projects, setProjects] = useState(INITIAL_PROJECTS);
+  const [projects, setProjects] = useState([]);
   const [filter, setFilter] = useState("all");
   const [modalOpen, setModalOpen] = useState(false);
 
@@ -117,11 +117,13 @@ const Projects = () => {
   };
 
   useEffect(() => {
-    // if (user) {
-    //   GetProjects(user.id)
-    //     .then((data) => setProjects(data))
-    //     .catch((err) => console.error("Error fetching projects:", err));
-    // }
+    const user = JSON.parse(localStorage.getItem("user"));
+    const GetProjectData = async (id) => {
+      const projects = await GetProjects(id);
+      setProjects(projects?.projects);
+    };
+
+    GetProjectData(user?.id);
   }, []);
 
   return (

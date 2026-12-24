@@ -63,7 +63,7 @@ const ProjectItem = ({ project, onDelete }) => {
         <div className="flex flex-wrap items-center gap-3 text-[11px] font-semibold text-muted">
           <span className="flex items-center gap-1">
             <FiCheckCircle className="h-3 w-3" />
-            {project.tasks ?? 0} tasks
+            {project.total_tasks ?? 0} tasks
           </span>
           <span className="flex items-center gap-1">
             <FiCalendar className="h-3 w-3" />
