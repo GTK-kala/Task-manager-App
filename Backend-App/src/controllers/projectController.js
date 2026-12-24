@@ -4,18 +4,10 @@ const GetProjects = async (req, res) => {
   try {
     const { userId } = req.query;
     const sql = `SELECT
-            t.position,
-            ROW_NUMBER() OVER (
-                ORDER BY
-                    t.created_at DESC
-            ) AS task_number,
-            count(*) OVER (
-                PARTITION BY
-                    id
-            ) AS total_tasks,
+            p.position,
+            count(t.id) AS total_tasks,
             p.id,
             name,
-            title,
             description,
             color,
             status,
@@ -24,7 +16,9 @@ const GetProjects = async (req, res) => {
             projects p
             LEFT JOIN tasks t ON p.id = t.project_id
         WHERE
-            p.user_id = ?`;
+            p.user_id = ?
+        GROUP BY
+            p.id`;
     connection.query(sql, [userId], (error, results) => {
       if (error) {
         console.error("Error fetching projects:", error);

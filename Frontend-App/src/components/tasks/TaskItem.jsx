@@ -45,7 +45,7 @@ const TaskItem = ({ task, onToggle, onDelete }) => {
           {task.title}
         </p>
         <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-semibold text-muted">
-          <span>{task.project.name}</span>
+          <span>{task.name}</span>
           <span className="h-1 w-1 rounded-full bg-muted/60" />
           <span>{task.due}</span>
         </div>

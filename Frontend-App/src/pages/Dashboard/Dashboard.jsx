@@ -20,56 +20,56 @@ import { GetProjects } from "../../services/projectService";
 import ProgressRing from "../../components/common/ProgressRing";
 import ProjectModal from "../../components/projects/ProjectModal";
 
-const INITIAL_TASKS = [
-  {
-    id: 1,
-    title: "Design the new onboarding flow",
-    project: "Mobile App",
-    due: "Today, 4:00 PM",
-    priority: "high",
-    done: false,
-  },
-  {
-    id: 2,
-    title: "Review Q3 marketing report",
-    project: "Marketing",
-    due: "Today, 6:30 PM",
-    priority: "medium",
-    done: false,
-  },
-  {
-    id: 3,
-    title: "Sync with backend team on API schema",
-    project: "Engineering",
-    due: "Tomorrow",
-    priority: "high",
-    done: false,
-  },
-  {
-    id: 4,
-    title: "Update the design system tokens",
-    project: "Design",
-    due: "Sep 12",
-    priority: "low",
-    done: true,
-  },
-  {
-    id: 5,
-    title: "Write release notes for v2.4",
-    project: "Docs",
-    due: "Sep 14",
-    priority: "medium",
-    done: false,
-  },
-  {
-    id: 6,
-    title: "Fix responsive layout on tablet",
-    project: "Mobile App",
-    due: "Sep 15",
-    priority: "high",
-    done: true,
-  },
-];
+// const INITIAL_TASKS = [
+//   {
+//     id: 1,
+//     title: "Design the new onboarding flow",
+//     project: "Mobile App",
+//     due: "Today, 4:00 PM",
+//     priority: "high",
+//     done: false,
+//   },
+//   {
+//     id: 2,
+//     title: "Review Q3 marketing report",
+//     project: "Marketing",
+//     due: "Today, 6:30 PM",
+//     priority: "medium",
+//     done: false,
+//   },
+//   {
+//     id: 3,
+//     title: "Sync with backend team on API schema",
+//     project: "Engineering",
+//     due: "Tomorrow",
+//     priority: "high",
+//     done: false,
+//   },
+//   {
+//     id: 4,
+//     title: "Update the design system tokens",
+//     project: "Design",
+//     due: "Sep 12",
+//     priority: "low",
+//     done: true,
+//   },
+//   {
+//     id: 5,
+//     title: "Write release notes for v2.4",
+//     project: "Docs",
+//     due: "Sep 14",
+//     priority: "medium",
+//     done: false,
+//   },
+//   {
+//     id: 6,
+//     title: "Fix responsive layout on tablet",
+//     project: "Mobile App",
+//     due: "Sep 15",
+//     priority: "high",
+//     done: true,
+//   },
+// ];
 
 const INITIAL_PROJECTS = [
   {
@@ -205,7 +205,7 @@ const MiniProjectCard = ({ project }) => {
 
 const Dashboard = () => {
   const { user } = useAuth();
-  const [tasks, setTasks] = useState(INITIAL_TASKS);
+  const [tasks, setTasks] = useState([]);
   const [projects, setProjects] = useState(INITIAL_PROJECTS);
   const [filter, setFilter] = useState("all");
   const [taskModalOpen, setTaskModalOpen] = useState(false);
@@ -257,6 +257,8 @@ const Dashboard = () => {
     const GetUserData = async (id) => {
       const tasks = await GetTasks(id);
       const projects = await GetProjects(id);
+      setTasks(tasks?.tasks);
+      // console.log(projects);
     };
 
     GetUserData(user?.id);
@@ -375,7 +377,7 @@ const Dashboard = () => {
             </h3>
 
             <div className="flex gap-1.5">
-              {FILTERS.map((f) => (
+              {FILTERS.slice(0, 7).map((f) => (
                 <button
                   key={f.key}
                   onClick={() => setFilter(f.key)}
