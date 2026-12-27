@@ -211,9 +211,9 @@ const Dashboard = () => {
   const [taskModalOpen, setTaskModalOpen] = useState(false);
   const [projectModalOpen, setProjectModalOpen] = useState(false);
 
-  const completed = tasks.filter((t) => t.done).length;
+  const CompletedTasks = tasks.filter((t) => t.completed_at != null).length;
   const progress = tasks.length
-    ? Math.round((completed / tasks.length) * 100)
+    ? Math.round((CompletedTasks / tasks.length) * 100)
     : 0;
   const activeProjects = projects.filter((p) => p.status === "active").length;
 
@@ -278,7 +278,7 @@ const Dashboard = () => {
           <p className="mt-1 text-sm font-medium text-muted">
             You have{" "}
             <span className="font-bold text-accent">
-              {tasks.length - completed} tasks
+              {tasks.length - CompletedTasks} tasks
             </span>{" "}
             and{" "}
             <span className="font-bold text-accent">
@@ -316,7 +316,7 @@ const Dashboard = () => {
         <StatCard
           Icon={FiCheckCircle}
           label="Completed"
-          value={completed}
+          value={CompletedTasks}
           hint="+8%"
         />
         <StatCard
@@ -325,7 +325,12 @@ const Dashboard = () => {
           value={activeProjects}
           hint="In progress"
         />
-        <StatCard Icon={FiAlertCircle} label="Overdue" value={2} hint="-3%" />
+        <StatCard
+          Icon={FiAlertCircle}
+          label="Overdue"
+          value={projects.filter((p) => p.completed_tasks === 0)?.length}
+          hint="-3%"
+        />
       </div>
 
       {/* Projects strip */}
@@ -377,7 +382,7 @@ const Dashboard = () => {
             </h3>
 
             <div className="flex gap-1.5">
-              {FILTERS.slice(0, 7).map((f) => (
+              {FILTERS.map((f) => (
                 <button
                   key={f.key}
                   onClick={() => setFilter(f.key)}
@@ -407,14 +412,16 @@ const Dashboard = () => {
                 </p>
               </div>
             ) : (
-              filteredTasks.map((task) => (
-                <TaskItem
-                  key={task.id}
-                  task={task}
-                  onToggle={toggleTask}
-                  onDelete={deleteTask}
-                />
-              ))
+              filteredTasks
+                .slice(0, 7)
+                .map((task) => (
+                  <TaskItem
+                    key={task.id}
+                    task={task}
+                    onToggle={toggleTask}
+                    onDelete={deleteTask}
+                  />
+                ))
             )}
           </div>
         </Card>
@@ -430,7 +437,7 @@ const Dashboard = () => {
               <ProgressRing value={progress} label="completed" />
             </div>
             <p className="mt-5 text-center text-xs font-medium leading-relaxed text-muted">
-              <span className="font-bold text-ink">{completed}</span> of{" "}
+              <span className="font-bold text-ink">{CompletedTasks}</span> of{" "}
               <span className="font-bold text-ink">{tasks.length}</span> tasks
               done. You're doing great!
             </p>

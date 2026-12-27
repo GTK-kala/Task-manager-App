@@ -35,7 +35,7 @@ const GetProjects = async (req, res) => {
             projects p
             LEFT JOIN tasks t ON p.id = t.project_id
         WHERE
-            p.user_id = 'e9b6518c-f339-11f1-9260-14cb191e25bb'
+            p.user_id = ?
         GROUP BY
             p.id`;
     connection.query(sql, [userId], (error, results) => {
