@@ -9,12 +9,11 @@ import {
   FiMenu,
   FiX,
 } from "react-icons/fi";
+
 import Card from "../../components/common/Card";
 import Logo from "../../components/common/Logo";
 import Badge from "../../components/common/Badge";
 import Button from "../../components/common/Button";
-import { useAuth } from "../../context/AuthContext";
-import { Link, useNavigate } from "react-router-dom";
 import ThemeToggle from "../../components/layout/ThemeToggle";
 import ProgressRing from "../../components/common/ProgressRing";
 
@@ -42,15 +41,17 @@ const previewTasks = [
   { title: "Sync with backend team", done: false, tone: "medium" },
 ];
 
-const navLinks = ["Features", "How it works", "Pricing"];
+const navLinks = [
+  { label: "Features", href: "#features" },
+  { label: "How it works", href: "#how-it-works" },
+  { label: "Pricing", href: "#pricing" },
+];
 
 const Landing = () => {
-  const { isAuthenticated } = useAuth();
-  const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
 
   const handleStart = () => {
-    navigate(isAuthenticated ? "/dashboard" : "/register");
+    window.location.href = "/register";
   };
 
   return (
@@ -64,18 +65,18 @@ const Landing = () => {
       {/* Navbar */}
       <header className="sticky top-0 z-30 bg-bg/70 backdrop-blur-xl">
         <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
-          <Link to="/" aria-label="Taskly home">
+          <a href="/" aria-label="Taskly home">
             <Logo />
-          </Link>
+          </a>
 
           <nav className="hidden items-center gap-8 md:flex">
             {navLinks.map((item) => (
               <a
-                key={item}
-                href="#features"
+                key={item.label}
+                href={item.href}
                 className="text-sm font-bold text-muted transition-colors hover:text-ink"
               >
-                {item}
+                {item.label}
               </a>
             ))}
           </nav>
@@ -83,28 +84,18 @@ const Landing = () => {
           <div className="flex items-center gap-2 sm:gap-3">
             <ThemeToggle />
 
-            {isAuthenticated ? (
-              <Link to="/dashboard" className="hidden sm:block">
-                <Button>
-                  Dashboard
-                  <FiArrowRight className="h-4 w-4" />
-                </Button>
-              </Link>
-            ) : (
-              <div className="hidden items-center gap-2 sm:flex sm:gap-3">
-                <Link to="/login">
-                  <Button variant="soft">Sign in</Button>
-                </Link>
-                <Button onClick={handleStart}>
-                  Get started
-                  <FiArrowRight className="h-4 w-4" />
-                </Button>
-              </div>
-            )}
+            <div className="hidden sm:block">
+              <Button onClick={handleStart}>
+                Get started
+                <FiArrowRight className="h-4 w-4" />
+              </Button>
+            </div>
 
+            {/* Mobile menu button */}
             <button
               onClick={() => setMenuOpen((v) => !v)}
               aria-label="Toggle menu"
+              aria-expanded={menuOpen}
               className="clay-sm clay-press flex h-11 w-11 items-center justify-center text-ink md:hidden"
             >
               {menuOpen ? (
@@ -122,35 +113,25 @@ const Landing = () => {
             <Card size="sm" className="flex flex-col gap-1 p-3">
               {navLinks.map((item) => (
                 <a
-                  key={item}
-                  href="#features"
+                  key={item.label}
+                  href={item.href}
                   onClick={() => setMenuOpen(false)}
                   className="rounded-xl px-4 py-3 text-sm font-bold text-muted transition-colors hover:bg-ink/5 hover:text-ink"
                 >
-                  {item}
+                  {item.label}
                 </a>
               ))}
 
-              {isAuthenticated ? (
-                <Link to="/dashboard" onClick={() => setMenuOpen(false)}>
-                  <Button className="mt-2 w-full">
-                    Dashboard
-                    <FiArrowRight className="h-4 w-4" />
-                  </Button>
-                </Link>
-              ) : (
-                <div className="mt-2 flex flex-col gap-2">
-                  <Link to="/login" onClick={() => setMenuOpen(false)}>
-                    <Button variant="soft" className="w-full">
-                      Sign in
-                    </Button>
-                  </Link>
-                  <Button onClick={handleStart} className="w-full">
-                    Get started
-                    <FiArrowRight className="h-4 w-4" />
-                  </Button>
-                </div>
-              )}
+              <Button
+                onClick={() => {
+                  setMenuOpen(false);
+                  handleStart();
+                }}
+                className="mt-2 w-full"
+              >
+                Get started
+                <FiArrowRight className="h-4 w-4" />
+              </Button>
             </Card>
           </div>
         )}
@@ -187,6 +168,7 @@ const Landing = () => {
                 Start for free
                 <FiArrowRight className="h-4 w-4" />
               </Button>
+
               <a href="#features" className="w-full sm:w-auto">
                 <Button variant="soft" size="lg" className="w-full sm:w-auto">
                   See how it works
@@ -207,6 +189,7 @@ const Landing = () => {
                   </div>
                 ))}
               </div>
+
               <p className="text-xs font-semibold text-muted">
                 <span className="font-extrabold text-ink">12,400+</span> people
                 <br className="hidden sm:block" /> stay organised with Taskly
@@ -241,6 +224,7 @@ const Landing = () => {
                     >
                       <FiCheck className="h-3 w-3" strokeWidth={4} />
                     </span>
+
                     <span
                       className={`min-w-0 flex-1 truncate text-[13px] font-bold ${
                         t.done ? "text-muted line-through" : "text-ink"
@@ -248,6 +232,7 @@ const Landing = () => {
                     >
                       {t.title}
                     </span>
+
                     <span
                       className={`h-1.5 w-1.5 shrink-0 rounded-full ${
                         t.tone === "high"
@@ -268,6 +253,7 @@ const Landing = () => {
                   </p>
                   <p className="text-lg font-extrabold text-ink">68%</p>
                 </div>
+
                 <ProgressRing value={68} size={64} stroke={8} />
               </div>
             </Card>
@@ -280,6 +266,7 @@ const Landing = () => {
               <div className="clay-accent flex h-8 w-8 items-center justify-center rounded-lg">
                 <FiClock className="h-4 w-4" />
               </div>
+
               <div>
                 <p className="text-[10px] font-bold uppercase text-muted">
                   Focus
@@ -295,6 +282,7 @@ const Landing = () => {
               <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/15">
                 <FiCheck className="h-4 w-4 text-emerald-500" strokeWidth={3} />
               </div>
+
               <div>
                 <p className="text-[10px] font-bold uppercase text-muted">
                   Done today
@@ -315,6 +303,7 @@ const Landing = () => {
           <h2 className="text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">
             Everything you need, nothing you don't
           </h2>
+
           <p className="mt-3 text-sm font-medium leading-relaxed text-muted sm:text-base">
             A focused toolset designed to keep you moving without the clutter.
           </p>
@@ -329,9 +318,11 @@ const Landing = () => {
               <div className="clay-accent mx-auto flex h-12 w-12 items-center justify-center rounded-2xl sm:mx-0">
                 <Icon className="h-5 w-5" />
               </div>
+
               <h3 className="mt-5 text-base font-extrabold text-ink">
                 {title}
               </h3>
+
               <p className="mt-2 text-sm font-medium leading-relaxed text-muted">
                 {text}
               </p>
@@ -356,6 +347,7 @@ const Landing = () => {
               <p className="text-2xl font-black tracking-tight text-ink sm:text-3xl">
                 {s.value}
               </p>
+
               <p className="mt-1 text-xs font-bold uppercase tracking-wide text-muted">
                 {s.label}
               </p>
@@ -371,12 +363,15 @@ const Landing = () => {
           className="relative overflow-hidden px-6 py-12 text-center sm:px-12 sm:py-16"
         >
           <div className="pointer-events-none absolute -top-24 left-1/2 h-64 w-64 -translate-x-1/2 rounded-full bg-accent/15 blur-[90px]" />
+
           <h2 className="relative text-2xl font-black tracking-tight text-ink sm:text-4xl">
             Ready to reclaim your day?
           </h2>
+
           <p className="relative mx-auto mt-3 max-w-md text-sm font-medium leading-relaxed text-muted sm:text-base">
             Join thousands of people who plan less and finish more with Taskly.
           </p>
+
           <div className="relative mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Button
               size="lg"
@@ -386,14 +381,6 @@ const Landing = () => {
               Get started — it's free
               <FiArrowRight className="h-4 w-4" />
             </Button>
-            <Button
-              variant="soft"
-              size="lg"
-              onClick={() => navigate("/login")}
-              className="w-full sm:w-auto"
-            >
-              Sign in
-            </Button>
           </div>
         </Card>
       </section>
@@ -402,6 +389,7 @@ const Landing = () => {
       <footer className="border-t border-ink/5">
         <div className="mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-4 px-4 py-8 sm:flex-row sm:px-6 lg:px-8">
           <Logo />
+
           <p className="text-xs font-semibold text-muted">
             © {new Date().getFullYear()} Taskly. Built for focus.
           </p>

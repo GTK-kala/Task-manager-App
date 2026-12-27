@@ -61,20 +61,20 @@ export const UpdateProject = async (projectId, updatedData) => {
 };
 
 export const DeleteProject = async (projectId) => {
-  try {
-    const response = await fetch(
-      `${BASE_URL}/api/projects/delete/${projectId}`,
-      {
-        method: "DELETE",
-        headers: {
-          "Content-Type": "application/json",
-        },
-      },
-    );
-    const data = await response.json();
-    return data;
-  } catch (error) {
-    console.error("Error deleting project:", error);
-    throw error;
-  }
+  // try {
+  //   const response = await fetch(
+  //     `${BASE_URL}/api/projects/delete/${projectId}`,
+  //     {
+  //       method: "DELETE",
+  //       headers: {
+  //         "Content-Type": "application/json",
+  //       },
+  //     },
+  //   );
+  //   const data = await response.json();
+  //   return data;
+  // } catch (error) {
+  //   console.error("Error deleting project:", error);
+  //   throw error;
+  // }
 };

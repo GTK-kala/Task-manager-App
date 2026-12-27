@@ -4,18 +4,38 @@ const GetProjects = async (req, res) => {
   try {
     const { userId } = req.query;
     const sql = `SELECT
-            count(t.id) AS total_tasks,
             p.id,
-            name,
-            description,
-            color,
-            status,
-            DATE_FORMAT (p.due_at, '%b %d') AS due
+            p.name,
+            p.description,
+            p.status,
+            p.color,
+            COUNT(t.id) AS total_tasks,
+            COUNT(
+                CASE
+                    WHEN t.completed_at IS NOT NULL THEN 1
+                END
+            ) AS completed_tasks,
+            COUNT(
+                CASE
+                    WHEN t.completed_at IS NULL THEN 1
+                END
+            ) AS pending_tasks,
+            COALESCE(
+                ROUND(
+                    COUNT(
+                        CASE
+                            WHEN t.completed_at IS NOT NULL THEN 1
+                        END
+                    ) * 100.0 / NULLIF(COUNT(t.id), 0),
+                    0
+                ),
+                0
+            ) AS progress
         FROM
             projects p
             LEFT JOIN tasks t ON p.id = t.project_id
         WHERE
-            p.user_id = ?
+            p.user_id = 'e9b6518c-f339-11f1-9260-14cb191e25bb'
         GROUP BY
             p.id`;
     connection.query(sql, [userId], (error, results) => {
