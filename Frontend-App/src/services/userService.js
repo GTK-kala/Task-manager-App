@@ -40,7 +40,9 @@ export const UpdateUser = async (userId, updatedData) => {
       headers: {
         "Content-Type": "application/json",
       },
+
       body: JSON.stringify(updatedData),
+      credentials: "include",
     });
     const data = await response.json();
     return data;

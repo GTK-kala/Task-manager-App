@@ -1,4 +1,3 @@
-import { useState } from "react";
 import {
   FiUser,
   FiMail,
@@ -8,6 +7,8 @@ import {
   FiSun,
   FiMoon,
 } from "react-icons/fi";
+import toast from "react-hot-toast";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import Card from "../../components/common/Card";
 import Badge from "../../components/common/Badge";
@@ -15,10 +16,15 @@ import Button from "../../components/common/Button";
 import Toggle from "../../components/common/Toggle";
 import { useAuth } from "../../context/AuthContext";
 import { useTheme } from "../../context/ThemeContext";
+import { UpdateUser } from "../../services/userService";
 
 const Settings = () => {
   const { user, logout } = useAuth();
+  const [name, setName] = useState("");
+  const [userData, setUserData] = useState({});
   const { darkMode, setDarkMode } = useTheme();
+  const [currentPassword, setCurrentPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
   const navigate = useNavigate();
 
   const [notifications, setNotifications] = useState({
@@ -26,12 +32,39 @@ const Settings = () => {
     push: false,
     weekly: true,
   });
-
+  const UpDateProfile = async () => {
+    try {
+      const user = await UpdateUser(userData?.id, {
+        name: name,
+      });
+      if (user?.error) {
+        toast.error("Failed to update user");
+      } else {
+        toast.success("User updated successfully");
+      }
+    } catch (error) {
+      console.error("Error updating user:", error);
+      throw error;
+    }
+  };
+  const UpDatePassword = async () => {
+    try {
+      const password = { currentPassword, newPassword };
+      const user = await UpdateUser(userData?.id, password);
+    } catch (error) {
+      console.error("Error updating user:", error);
+      throw error;
+    }
+  };
   const handleLogout = () => {
     logout();
-    navigate("/");
   };
-
+  useEffect(() => {
+    if (user) {
+      setUserData(user);
+      setName(user.name);
+    }
+  }, [user]);
   return (
     <div className="animate-fade-up mx-auto max-w-3xl space-y-4 sm:space-y-5">
       {/* Header */}
@@ -68,7 +101,12 @@ const Settings = () => {
               {user?.role || "Member"}
             </p>
           </div>
-          <Button variant="soft" size="sm" className="shrink-0">
+          <Button
+            onClick={() => UpDateProfile()}
+            variant="soft"
+            size="sm"
+            className="shrink-0"
+          >
             Edit profile
           </Button>
         </div>
@@ -82,6 +120,7 @@ const Settings = () => {
               <FiUser className="h-4 w-4 shrink-0 text-muted" />
               <input
                 defaultValue={user?.name || ""}
+                onChange={(e) => setName(e.target.value)}
                 className="w-full bg-transparent text-sm font-semibold text-ink outline-none"
               />
             </div>
@@ -97,7 +136,7 @@ const Settings = () => {
                 disabled
                 type="email"
                 defaultValue={user?.email || ""}
-                className="w-full bg-transparent text-sm font-semibold text-ink outline-none"
+                className="w-full bg-transparent text-sm font-semibold text-zinc-400 outline-none"
               />
             </div>
           </div>
@@ -181,6 +220,7 @@ const Settings = () => {
             <FiLock className="h-4 w-4 shrink-0 text-muted" />
             <input
               type="password"
+              onChange={(e) => setCurrentPassword(e.target.value)}
               placeholder="Current password"
               className="w-full bg-transparent text-sm font-semibold text-ink outline-none placeholder:text-muted"
             />
@@ -189,11 +229,16 @@ const Settings = () => {
             <FiLock className="h-4 w-4 shrink-0 text-muted" />
             <input
               type="password"
+              onChange={(e) => setNewPassword(e.target.value)}
               placeholder="New password"
               className="w-full bg-transparent text-sm font-semibold text-ink outline-none placeholder:text-muted"
             />
           </div>
-          <Button variant="soft" className="w-full sm:w-auto">
+          <Button
+            onClick={() => UpDatePassword()}
+            variant="soft"
+            className="w-full sm:w-auto"
+          >
             Update password
           </Button>
         </div>
