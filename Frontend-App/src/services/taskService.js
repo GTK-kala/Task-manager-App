@@ -1,3 +1,4 @@
+import toast from "react-hot-toast";
 const BASE_URL = import.meta.env.VITE_API_URL;
 
 export const GetTasks = async (id) => {
@@ -30,8 +31,13 @@ export const CreateTask = async (taskData) => {
         credentials: "include",
       },
     );
-    const data = await response.json();
-    return data;
+    if (!response.ok) {
+      toast.error("Error creating task");
+    } else {
+      toast.success("Task created successfully");
+      const data = await response.json();
+      return data;
+    }
   } catch (error) {
     console.error("Error creating task:", error);
     throw error;

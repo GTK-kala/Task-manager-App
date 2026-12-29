@@ -55,11 +55,7 @@ const ProjectModal = ({ open, onClose, onCreate }) => {
     try {
       onCreate(payload);
       const project = await CreateProject({ userId: user?.id, ...payload });
-      if (project.message) {
-        toast.success("Project created successfully!");
-      }
     } catch (error) {
-      toast.error("Failed to create project.");
       console.error("Error creating project:", error);
     } finally {
       reset();

@@ -1,3 +1,4 @@
+import toast from "react-hot-toast";
 const BASE_URL = import.meta.env.VITE_API_URL;
 
 export const GetProjects = async (id) => {
@@ -32,8 +33,13 @@ export const CreateProject = async (projectData) => {
         body: JSON.stringify(projectData),
       },
     );
-    const data = await response.json();
-    return data;
+    if (!response.ok) {
+      toast.error("Error creating project");
+    } else {
+      toast.success("Project created successfully");
+      const data = await response.json();
+      return data;
+    }
   } catch (error) {
     console.error("Error creating project:", error);
     throw error;

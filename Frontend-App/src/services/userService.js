@@ -1,3 +1,4 @@
+import toast from "react-hot-toast";
 const BASE_URL = import.meta.env.VITE_API_URL;
 
 export const GetUser = async (id) => {
@@ -44,8 +45,13 @@ export const UpdateUser = async (userId, updatedData) => {
       body: JSON.stringify(updatedData),
       credentials: "include",
     });
-    const data = await response.json();
-    return data;
+    if (!response.ok) {
+      toast.error("Error updating user");
+    } else {
+      toast.success("User updated successfully");
+      const data = await response.json();
+      return data;
+    }
   } catch (error) {
     console.error("Error updating user:", error);
     throw error;

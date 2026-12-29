@@ -7,7 +7,6 @@ import {
   FiSun,
   FiMoon,
 } from "react-icons/fi";
-import toast from "react-hot-toast";
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import Card from "../../components/common/Card";
@@ -37,11 +36,6 @@ const Settings = () => {
       const user = await UpdateUser(userData?.id, {
         name: name,
       });
-      if (user?.error) {
-        toast.error("Failed to update user");
-      } else {
-        toast.success("User updated successfully");
-      }
     } catch (error) {
       console.error("Error updating user:", error);
       throw error;
