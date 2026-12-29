@@ -94,6 +94,7 @@ const Settings = () => {
             <div className="clay-inset flex items-center gap-2.5 px-4 py-3">
               <FiMail className="h-4 w-4 shrink-0 text-muted" />
               <input
+                disabled
                 type="email"
                 defaultValue={user?.email || ""}
                 className="w-full bg-transparent text-sm font-semibold text-ink outline-none"

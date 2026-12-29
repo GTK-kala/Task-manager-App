@@ -67,9 +67,9 @@ const TaskModal = ({ open, onClose, onCreate }) => {
 
     GetProjects(userId)
       .then((list) => {
-        if (Array.isArray(list) && list.length > 0) {
-          setProjects(list);
-          setProject({ id: list[0].id, name: list[0].name });
+        if (Array.isArray(list.projects) && list.projects.length > 0) {
+          setProjects(list.projects);
+          setProject({ id: list.projects[0].id, name: list.projects[0].name });
         } else {
           setProjects(FALLBACK_PROJECTS);
           setProject(FALLBACK_PROJECTS[0]);

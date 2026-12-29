@@ -1,4 +1,3 @@
-import { useState } from "react";
 import {
   FiArrowRight,
   FiCheck,
@@ -9,11 +8,12 @@ import {
   FiMenu,
   FiX,
 } from "react-icons/fi";
-
+import { useState } from "react";
 import Card from "../../components/common/Card";
 import Logo from "../../components/common/Logo";
 import Badge from "../../components/common/Badge";
 import Button from "../../components/common/Button";
+import { useNavigate } from "react-router-dom";
 import ThemeToggle from "../../components/layout/ThemeToggle";
 import ProgressRing from "../../components/common/ProgressRing";
 
@@ -48,10 +48,11 @@ const navLinks = [
 ];
 
 const Landing = () => {
+  const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
 
   const handleStart = () => {
-    window.location.href = "/register";
+    navigate("/register");
   };
 
   return (
