@@ -2,8 +2,9 @@ import connection from "../config/db.js";
 
 const GetUser = (req, res) => {
   try {
-    // Get authenticated user ID from middleware
-    const userId = req.userId;
+    // Get authenticated user ID from JWT middleware
+    const userId = req.user.id;
+
     const sql = `SELECT
             id,
             name,
@@ -11,15 +12,19 @@ const GetUser = (req, res) => {
         FROM
             users
         WHERE
-            id = ?`;
+            id = ?
+    `;
+
     connection.query(sql, [userId], (error, results) => {
       if (error) {
         console.error("Error fetching user:", error);
+
         return res.status(500).json({
           success: false,
           message: "Internal server error",
         });
       }
+
       if (results.length === 0) {
         return res.status(404).json({
           success: false,
