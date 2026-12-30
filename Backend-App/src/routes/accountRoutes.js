@@ -11,7 +11,7 @@ const AccountRouter = express.Router();
 
 AccountRouter.post("/login", Login);
 AccountRouter.post("/register", Register);
-// AccountRouter.get("/me", VerifyToken, GetUser);
+AccountRouter.get("/me", VerifyToken, GetUser);
 AccountRouter.put("/update/:userId", VerifyToken, UpdateUser);
 AccountRouter.delete("/delete/:userId", VerifyToken, DeleteUser);
 
