@@ -18,13 +18,13 @@ import { useTheme } from "../../context/ThemeContext";
 import { UpdateUserName, UpdateUserPassword } from "../../services/userService";
 
 const Settings = () => {
+  const navigate = useNavigate();
   const { user, logout } = useAuth();
   const [name, setName] = useState("");
   const [userData, setUserData] = useState({});
   const { darkMode, setDarkMode } = useTheme();
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
-  const navigate = useNavigate();
 
   const [notifications, setNotifications] = useState({
     email: true,
@@ -40,8 +40,6 @@ const Settings = () => {
     } catch (error) {
       console.error("Error updating user name:", error);
       throw error;
-    } finally {
-      setName("");
     }
   };
   const UpDatePassword = async () => {
@@ -53,9 +51,6 @@ const Settings = () => {
     } catch (error) {
       console.error("Error updating user password:", error);
       throw error;
-    } finally {
-      setNewPassword("");
-      setCurrentPassword("");
     }
   };
   const handleLogout = () => {
@@ -222,6 +217,7 @@ const Settings = () => {
             <FiLock className="h-4 w-4 shrink-0 text-muted" />
             <input
               type="password"
+              value={currentPassword}
               onChange={(e) => setCurrentPassword(e.target.value)}
               placeholder="Current password"
               className="w-full bg-transparent text-sm font-semibold text-ink outline-none placeholder:text-muted"
@@ -231,6 +227,7 @@ const Settings = () => {
             <FiLock className="h-4 w-4 shrink-0 text-muted" />
             <input
               type="password"
+              value={newPassword}
               onChange={(e) => setNewPassword(e.target.value)}
               placeholder="New password"
               className="w-full bg-transparent text-sm font-semibold text-ink outline-none placeholder:text-muted"

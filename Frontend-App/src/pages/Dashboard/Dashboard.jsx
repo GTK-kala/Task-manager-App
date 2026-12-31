@@ -218,8 +218,10 @@ const Dashboard = () => {
   const activeProjects = projects.filter((p) => p.status === "active").length;
 
   const filteredTasks = useMemo(() => {
-    if (filter === "active") return tasks.filter((t) => !t.done);
-    if (filter === "completed") return tasks.filter((t) => t.done);
+    if (filter === "active")
+      return tasks.filter((t) => t.completed_at === null);
+    if (filter === "completed")
+      return tasks.filter((t) => t.completed_at != null);
     return tasks;
   }, [tasks, filter]);
 
