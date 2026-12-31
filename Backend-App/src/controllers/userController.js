@@ -47,7 +47,29 @@ const GetUser = (req, res) => {
   }
 };
 
-const UpdateUser = (req, res) => {
+const UpdateUserName = (req, res) => {
+  try {
+    const { userId } = req.params;
+    const { name } = req.body;
+    const sql = `UPDATE users
+        SET
+            name = ?
+        WHERE
+            id = ?`;
+    connection.query(sql, [name, userId], (error, results) => {
+      if (error) {
+        console.error("Error updating user:", error);
+        res.status(500).json({ error: "Failed to update user" });
+      } else {
+        res.status(200).json({ message: "User updated successfully" });
+      }
+    });
+  } catch (error) {
+    console.error("Error updating user:", error);
+    res.status(500).json({ error: "Failed to update user" });
+  }
+};
+const UpdateUserPassword = (req, res) => {
   try {
     const { userId } = req.params;
     const { name } = req.body;
@@ -90,4 +112,4 @@ const DeleteUser = (req, res) => {
   }
 };
 
-export { GetUser, UpdateUser, DeleteUser };
+export { GetUser, UpdateUserName, UpdateUserPassword, DeleteUser };

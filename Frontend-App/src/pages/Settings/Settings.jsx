@@ -15,7 +15,7 @@ import Button from "../../components/common/Button";
 import Toggle from "../../components/common/Toggle";
 import { useAuth } from "../../context/AuthContext";
 import { useTheme } from "../../context/ThemeContext";
-import { UpdateUser } from "../../services/userService";
+import { UpdateUserName, UpdateUserPassword } from "../../services/userService";
 
 const Settings = () => {
   const { user, logout } = useAuth();
@@ -33,7 +33,7 @@ const Settings = () => {
   });
   const UpDateProfile = async () => {
     try {
-      const user = await UpdateUser(userData?.id, {
+      const user = await UpdateUserName(userData?.id, {
         name: name,
       });
     } catch (error) {
@@ -44,7 +44,7 @@ const Settings = () => {
   const UpDatePassword = async () => {
     try {
       const password = { currentPassword, newPassword };
-      const user = await UpdateUser(userData?.id, password);
+      const user = await UpdateUserPassword(userData?.id, password);
     } catch (error) {
       console.error("Error updating user:", error);
       throw error;

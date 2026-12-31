@@ -34,17 +34,48 @@ export const CreateUser = async (userData) => {
   }
 };
 
-export const UpdateUser = async (userId, updatedData) => {
+export const UpdateUserName = async (userId, updatedData) => {
+  console.log(userId, updatedData);
   try {
-    const response = await fetch(`${BASE_URL}/api/users/update/${userId}`, {
-      method: "PUT",
-      headers: {
-        "Content-Type": "application/json",
-      },
+    const response = await fetch(
+      `${BASE_URL}/api/users/update/name/${userId}`,
+      {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+        },
 
-      body: JSON.stringify(updatedData),
-      credentials: "include",
-    });
+        body: JSON.stringify(updatedData),
+        credentials: "include",
+      },
+    );
+    if (!response.ok) {
+      toast.error("Error updating user");
+    } else {
+      toast.success("User updated successfully");
+      const data = await response.json();
+      return data;
+    }
+  } catch (error) {
+    console.error("Error updating user:", error);
+    throw error;
+  }
+};
+export const UpdateUserPassword = async (userId, updatedData) => {
+  console.log(userId, updatedData);
+  try {
+    const response = await fetch(
+      `${BASE_URL}/api/users/update/password/${userId}`,
+      {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+        },
+
+        body: JSON.stringify(updatedData),
+        credentials: "include",
+      },
+    );
     if (!response.ok) {
       toast.error("Error updating user");
     } else {

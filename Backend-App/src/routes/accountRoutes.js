@@ -2,8 +2,9 @@ import express from "express";
 
 import {
   GetUser,
-  UpdateUser,
   DeleteUser,
+  UpdateUserName,
+  UpdateUserPassword,
 } from "../controllers/userController.js";
 
 import { Register, Login, Logout } from "../controllers/accountController.js";
@@ -18,7 +19,8 @@ AccountRouter.post("/logout", Logout);
 
 AccountRouter.get("/me", VerifyToken, GetUser);
 
-AccountRouter.put("/update/:userId", VerifyToken, UpdateUser);
 AccountRouter.delete("/delete/:userId", VerifyToken, DeleteUser);
+AccountRouter.put("/update/name/:userId", VerifyToken, UpdateUserName);
+AccountRouter.put("/update/password/:userId", VerifyToken, UpdateUserPassword);
 
 export default AccountRouter;
