@@ -8,6 +8,7 @@ const GetProjects = async (req, res) => {
             p.name,
             p.description,
             p.status,
+            DATE_FORMAT (p.due_at, '%b %d') AS due,
             p.color,
             COUNT(t.id) AS total_tasks,
             COUNT(

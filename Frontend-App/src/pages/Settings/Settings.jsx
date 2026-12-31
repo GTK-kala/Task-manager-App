@@ -36,18 +36,26 @@ const Settings = () => {
       const user = await UpdateUserName(userData?.id, {
         name: name,
       });
+      setName("");
     } catch (error) {
-      console.error("Error updating user:", error);
+      console.error("Error updating user name:", error);
       throw error;
+    } finally {
+      setName("");
     }
   };
   const UpDatePassword = async () => {
     try {
       const password = { currentPassword, newPassword };
       const user = await UpdateUserPassword(userData?.id, password);
+      setNewPassword("");
+      setCurrentPassword("");
     } catch (error) {
-      console.error("Error updating user:", error);
+      console.error("Error updating user password:", error);
       throw error;
+    } finally {
+      setNewPassword("");
+      setCurrentPassword("");
     }
   };
   const handleLogout = () => {
