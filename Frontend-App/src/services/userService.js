@@ -35,7 +35,6 @@ export const CreateUser = async (userData) => {
 };
 
 export const UpdateUserName = async (userId, updatedData) => {
-  console.log(userId, updatedData);
   try {
     const response = await fetch(
       `${BASE_URL}/api/users/update/name/${userId}`,
@@ -50,19 +49,18 @@ export const UpdateUserName = async (userId, updatedData) => {
       },
     );
     if (!response.ok) {
-      toast.error("Error updating user");
+      toast.error("Error updating user name");
     } else {
-      toast.success("User updated successfully");
+      toast.success("User name updated successfully");
       const data = await response.json();
       return data;
     }
   } catch (error) {
-    console.error("Error updating user:", error);
+    console.error("Error updating user name:", error);
     throw error;
   }
 };
 export const UpdateUserPassword = async (userId, updatedData) => {
-  console.log(userId, updatedData);
   try {
     const response = await fetch(
       `${BASE_URL}/api/users/update/password/${userId}`,
@@ -77,14 +75,14 @@ export const UpdateUserPassword = async (userId, updatedData) => {
       },
     );
     if (!response.ok) {
-      toast.error("Error updating user");
+      toast.error("Error updating user password");
     } else {
-      toast.success("User updated successfully");
+      toast.success("User password updated successfully");
       const data = await response.json();
       return data;
     }
   } catch (error) {
-    console.error("Error updating user:", error);
+    console.error("Error updating user password:", error);
     throw error;
   }
 };

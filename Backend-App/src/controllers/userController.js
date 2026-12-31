@@ -1,3 +1,4 @@
+import bcrypt from "bcryptjs";
 import connection from "../config/db.js";
 
 const GetUser = (req, res) => {
@@ -70,28 +71,64 @@ const UpdateUserName = (req, res) => {
   }
 };
 const UpdateUserPassword = (req, res) => {
+  const { userId } = req.params;
+  const { currentPassword, newPassword } = req.body;
   try {
-    const { userId } = req.params;
-    const { name } = req.body;
-    const sql = `UPDATE users
-        SET
-            name = ?
+    const sql = `SELECT
+            password_hash
+        FROM
+            users
         WHERE
             id = ?`;
-    connection.query(sql, [name, userId], (error, results) => {
-      if (error) {
-        console.error("Error updating user:", error);
-        res.status(500).json({ error: "Failed to update user" });
+    connection.query(sql, userId, (err, results) => {
+      if (err) {
+        console.log(err);
+        return res.status(500).json({
+          message: "Failed to fetch admin",
+          error: err.message,
+        });
       } else {
-        res.status(200).json({ message: "User updated successfully" });
+        const hashedPassword = results[0].password_hash;
+        const isMatch = bcrypt.compareSync(currentPassword, hashedPassword);
+        if (!isMatch) {
+          return res.status(400).json({
+            message: "Current password is incorrect",
+          });
+        } else {
+          const newHashedPassword = bcrypt.hashSync(newPassword, 10);
+          const update_sql = `UPDATE users
+              SET
+                  password_hash = ?
+              WHERE
+                  id = ?`;
+          connection.query(
+            update_sql,
+            [newHashedPassword, userId],
+            (err, results) => {
+              if (err) {
+                console.log(err);
+                return res.status(500).json({
+                  message: "Failed to update password",
+                  error: err.message,
+                });
+              } else {
+                res.status(200).json({
+                  message: "Password updated successfully",
+                });
+              }
+            },
+          );
+        }
       }
     });
   } catch (error) {
-    console.error("Error updating user:", error);
-    res.status(500).json({ error: "Failed to update user" });
+    console.log(error);
+    res.status(500).json({
+      message: "Failed to update password",
+      error: error.message,
+    });
   }
 };
-
 const DeleteUser = (req, res) => {
   try {
     const { userId } = req.params;
