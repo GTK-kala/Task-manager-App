@@ -2,6 +2,7 @@ import Login from "../pages/auth/Login";
 import Register from "../pages/auth/Register";
 import ProtectedRoute from "./ProtectedRoute";
 import Landing from "../pages/Landing/Landing";
+import Tasks from "../pages/Tasks/Tasks";
 import Button from "../components/common/Button";
 import Settings from "../pages/Settings/Settings";
 import Projects from "../pages/Projects/Projects";
@@ -40,6 +41,7 @@ const AppRoutes = () => (
       }
     >
       <Route path="/dashboard" element={<Dashboard />} />
+      <Route path="/tasks" element={<Tasks />} />
       <Route path="/projects" element={<Projects />} />
       <Route path="/settings" element={<Settings />} />
     </Route>

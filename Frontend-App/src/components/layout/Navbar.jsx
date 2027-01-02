@@ -6,6 +6,7 @@ import { FiMenu, FiSearch, FiBell } from "react-icons/fi";
 
 const titles = {
   "/dashboard": "Dashboard",
+  "/tasks": "Tasks",
   "/projects": "Projects",
   "/settings": "Settings",
 };
