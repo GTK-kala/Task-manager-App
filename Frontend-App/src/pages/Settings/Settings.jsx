@@ -7,6 +7,7 @@ import {
   FiSun,
   FiMoon,
 } from "react-icons/fi";
+import toast from "react-hot-toast";
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import Card from "../../components/common/Card";
@@ -19,7 +20,7 @@ import { UpdateUserName, UpdateUserPassword } from "../../services/userService";
 
 const Settings = () => {
   const navigate = useNavigate();
-  const { user, logout } = useAuth();
+  const { user, updateUser, logout } = useAuth();
   const [name, setName] = useState("");
   const [userData, setUserData] = useState({});
   const { darkMode, setDarkMode } = useTheme();
@@ -33,17 +34,23 @@ const Settings = () => {
   });
   const UpDateProfile = async () => {
     try {
-      const user = await UpdateUserName(userData?.id, {
-        name: name,
-      });
-      if (user) {
-        setName(user.name);
-      } else {
-        setName(userData.name);
+      if (!name.trim()) {
+        toast.error("Name cannot be empty");
+        return;
       }
+      if (name.trim() === user?.name) {
+        toast.error("No changes detected");
+        return;
+      }
+      await UpdateUserName(user?.id, {
+        name: name.trim(),
+      });
+      updateUser({
+        name: name.trim(),
+      });
     } catch (error) {
       console.error("Error updating user name:", error);
-      throw error;
+      toast.error("Failed to update profile");
     }
   };
   const UpDatePassword = async () => {
@@ -120,7 +127,7 @@ const Settings = () => {
             <div className="clay-inset flex items-center gap-2.5 px-4 py-3">
               <FiUser className="h-4 w-4 shrink-0 text-muted" />
               <input
-                defaultValue={user?.name || ""}
+                value={name}
                 onChange={(e) => setName(e.target.value)}
                 className="w-full bg-transparent text-sm font-semibold text-ink outline-none"
               />

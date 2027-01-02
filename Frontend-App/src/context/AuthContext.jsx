@@ -12,7 +12,7 @@ export const AuthProvider = ({ children }) => {
 
   const navigate = useNavigate();
 
-  // Verify the existing session when the application starts
+  // Verify existing session when application starts
   useEffect(() => {
     const checkAuth = async () => {
       try {
@@ -106,6 +106,22 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
+  // Update user information
+  const updateUser = (updatedData) => {
+    setUser((prevUser) => {
+      if (!prevUser) return prevUser;
+
+      const updatedUser = {
+        ...prevUser,
+        ...updatedData,
+      };
+
+      localStorage.setItem("user", JSON.stringify(updatedUser));
+
+      return updatedUser;
+    });
+  };
+
   // Logout
   const logout = async () => {
     try {
@@ -131,6 +147,7 @@ export const AuthProvider = ({ children }) => {
         login,
         register,
         logout,
+        updateUser,
       }}
     >
       {children}
