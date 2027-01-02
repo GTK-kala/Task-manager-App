@@ -36,7 +36,11 @@ const Settings = () => {
       const user = await UpdateUserName(userData?.id, {
         name: name,
       });
-      setName("");
+      if (user) {
+        setName(user.name);
+      } else {
+        setName(userData.name);
+      }
     } catch (error) {
       console.error("Error updating user name:", error);
       throw error;

@@ -60,9 +60,14 @@ const UpdateUserName = (req, res) => {
     connection.query(sql, [name, userId], (error, results) => {
       if (error) {
         console.error("Error updating user:", error);
-        res.status(500).json({ error: "Failed to update user" });
+        res.status(500).json({
+          error: "Failed to update user",
+        });
       } else {
-        res.status(200).json({ message: "User updated successfully" });
+        res.status(200).json({
+          message: "User updated successfully",
+          user: { id: userId, name },
+        });
       }
     });
   } catch (error) {

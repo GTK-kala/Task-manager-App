@@ -60,7 +60,7 @@ export const AuthProvider = ({ children }) => {
       });
 
       if (!res.ok) {
-        toast.error("Invalid email or password");
+        console.error("Invalid email or password");
         return false;
       }
 
